@@ -25,41 +25,96 @@ const AboutSection = () => {
       <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-border to-transparent" />
 
       <div className="container relative">
-        {/* Decorative Spheres */}
-        <div className="absolute top-[-10%] right-[-5%] w-[420px] h-[420px] hidden md:block pointer-events-none z-0">
+        {/* Decorative Floating Spheres (Large, Medium & Small) */}
+        <div className="absolute inset-0 pointer-events-none z-0 overflow-visible" aria-hidden="true">
+          {/* 1. Large Top-Right Primary Sphere */}
           <motion.div
-            className="w-full h-full rounded-full opacity-20 mix-blend-multiply"
+            className="absolute -top-12 -right-12 w-[260px] h-[260px] md:w-[400px] md:h-[400px] rounded-full opacity-[0.22] mix-blend-multiply"
             style={{
-              background: "radial-gradient(circle at 30% 30%, hsl(var(--primary) / 0.5), transparent 70%)",
+              background: "radial-gradient(circle at 30% 28%, rgba(239, 74, 35, 0.75), rgba(245, 130, 32, 0.25) 48%, transparent 72%)",
             }}
-            animate={{
-              y: [0, -60, 30, 0],
-              x: [0, 40, -20, 0],
-              scale: [1, 1.1, 0.95, 1],
-            }}
-            transition={{
-              duration: 15,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
+            animate={{ y: [0, -36, 20, 0], x: [0, 24, -14, 0], scale: [1, 1.08, 0.96, 1] }}
+            transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
           />
-          {/* Secondary smaller orb for more depth */}
+
+          {/* 2. Medium Top-Right Accent Orb */}
           <motion.div
-            className="absolute top-1/4 left-1/4 w-32 h-32 rounded-full opacity-15 mix-blend-multiply"
+            className="absolute top-[11%] right-[14%] w-[96px] h-[96px] md:w-[148px] md:h-[148px] rounded-full opacity-[0.24] mix-blend-multiply"
             style={{
-              background: "radial-gradient(circle at 30% 30%, hsl(var(--primary) / 0.4), transparent 70%)",
+              background: "radial-gradient(circle at 32% 28%, rgba(255, 212, 110, 0.9), rgba(239, 74, 35, 0.35) 55%, transparent 74%)",
             }}
-            animate={{
-              y: [0, 40, -20, 0],
-              x: [0, -30, 30, 0],
-              scale: [0.8, 1.2, 0.8],
+            animate={{ y: [0, 28, -18, 0], x: [0, -22, 18, 0], scale: [0.92, 1.12, 0.92] }}
+            transition={{ duration: 11, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
+          />
+
+          {/* 3. Small Floating Droplet (Upper Center-Right) */}
+          <motion.div
+            className="absolute top-[6%] right-[32%] w-[44px] h-[44px] md:w-[60px] md:h-[60px] rounded-full opacity-[0.26] mix-blend-multiply"
+            style={{
+              background: "radial-gradient(circle at 32% 30%, rgba(239, 74, 35, 0.8), rgba(239, 74, 35, 0.15) 60%, transparent 75%)",
             }}
-            transition={{
-              duration: 10,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 1
+            animate={{ y: [0, -20, 14, 0], x: [0, 14, -10, 0] }}
+            transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
+          />
+
+          {/* 4. Medium-Small Upper-Left Soft Sphere */}
+          <motion.div
+            className="absolute top-[18%] -left-8 md:left-[-3%] w-[90px] h-[90px] md:w-[130px] md:h-[130px] rounded-full opacity-[0.16] mix-blend-multiply"
+            style={{
+              background: "radial-gradient(circle at 30% 30%, rgba(255, 196, 92, 0.8), rgba(239, 74, 35, 0.2) 55%, transparent 74%)",
             }}
+            animate={{ y: [0, 24, -16, 0], x: [0, 18, -12, 0] }}
+            transition={{ duration: 14, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+          />
+
+          {/* 5. Medium Mid-Right Warm Sphere */}
+          <motion.div
+            className="hidden md:block absolute top-[46%] right-[4%] w-[165px] h-[165px] rounded-full opacity-[0.18] mix-blend-multiply"
+            style={{
+              background: "radial-gradient(circle at 28% 28%, rgba(239, 74, 35, 0.65), rgba(255, 212, 110, 0.25) 54%, transparent 74%)",
+            }}
+            animate={{ y: [0, -30, 18, 0], x: [0, -16, 20, 0], scale: [1, 1.06, 0.95, 1] }}
+            transition={{ duration: 15, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
+          />
+
+          {/* 6. Small Mid-Left Pearl */}
+          <motion.div
+            className="absolute top-[52%] left-[4%] w-[42px] h-[42px] md:w-[58px] md:h-[58px] rounded-full opacity-[0.24] mix-blend-multiply"
+            style={{
+              background: "radial-gradient(circle at 30% 30%, rgba(245, 130, 32, 0.85), rgba(239, 74, 35, 0.2) 58%, transparent 75%)",
+            }}
+            animate={{ y: [0, 22, -14, 0], x: [0, 12, -12, 0] }}
+            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
+          />
+
+          {/* 7. Large Bottom-Left Grounding Sphere */}
+          <motion.div
+            className="absolute -bottom-16 -left-16 w-[240px] h-[240px] md:w-[360px] md:h-[360px] rounded-full opacity-[0.18] mix-blend-multiply"
+            style={{
+              background: "radial-gradient(circle at 32% 30%, rgba(255, 212, 110, 0.85), rgba(239, 74, 35, 0.28) 52%, transparent 74%)",
+            }}
+            animate={{ y: [0, -28, 22, 0], x: [0, 26, -16, 0], scale: [1, 1.07, 0.95, 1] }}
+            transition={{ duration: 18, repeat: Infinity, ease: "easeInOut", delay: 2.5 }}
+          />
+
+          {/* 8. Medium Bottom-Right Sphere */}
+          <motion.div
+            className="hidden sm:block absolute bottom-[4%] right-[16%] w-[110px] h-[110px] md:w-[155px] md:h-[155px] rounded-full opacity-[0.18] mix-blend-multiply"
+            style={{
+              background: "radial-gradient(circle at 30% 28%, rgba(239, 74, 35, 0.7), rgba(255, 196, 92, 0.22) 55%, transparent 74%)",
+            }}
+            animate={{ y: [0, 24, -20, 0], x: [0, -20, 14, 0] }}
+            transition={{ duration: 13, repeat: Infinity, ease: "easeInOut", delay: 3 }}
+          />
+
+          {/* 9. Tiny Bottom-Center Accent Droplet */}
+          <motion.div
+            className="absolute bottom-[14%] left-[44%] w-[34px] h-[34px] md:w-[46px] md:h-[46px] rounded-full opacity-[0.22] mix-blend-multiply"
+            style={{
+              background: "radial-gradient(circle at 32% 30%, rgba(239, 74, 35, 0.85), rgba(255, 212, 110, 0.25) 60%, transparent 76%)",
+            }}
+            animate={{ y: [0, -16, 12, 0], x: [0, 10, -10, 0] }}
+            transition={{ duration: 8.5, repeat: Infinity, ease: "easeInOut", delay: 1.8 }}
           />
         </div>
 
@@ -93,8 +148,9 @@ const AboutSection = () => {
               <span>プロダクトの価値を</span>
               <KnotUnderline className="ml-1">
                 <span className="font-handwriting-bold font-normal text-[#ef4a23] text-[1.12em] inline-block -rotate-[2deg] tracking-wide">
-                  繋ぐ。
+                  繋ぐ
                 </span>
+                <span className="sr-only">。</span>
               </KnotUnderline>
             </span>
           </motion.h2>
@@ -133,7 +189,7 @@ const AboutSection = () => {
                 href="#experience"
                 className="group relative inline-flex items-center justify-center gap-2 bg-[#ef4a23] text-[#faf3e4] px-6 py-3 md:px-8 md:py-3.5 rounded-full font-editorial font-bold text-xs md:text-sm tracking-widest uppercase overflow-hidden shadow-lg shadow-[#ef4a23]/25 hover:opacity-95 transition-opacity"
               >
-                <span className="relative z-10">VIEW EXPERIENCE</span>
+                <span className="relative z-10">VIEW WORKS</span>
               </a>
             </Magnetic>
             <a
@@ -142,7 +198,7 @@ const AboutSection = () => {
             >
               <DrawUnderline always variantIndex={0}>
                 <span className="font-editorial-serif text-lg md:text-xl font-medium tracking-tight leading-none">
-                  See selected works
+                  Personal projects
                 </span>
               </DrawUnderline>
               <span className="w-6 h-6 rounded-sm bg-[#ef4a23] text-[#faf3e4] inline-flex items-center justify-center overflow-hidden relative shrink-0">
@@ -159,9 +215,9 @@ const AboutSection = () => {
           </motion.div>
         </div>
 
-        <div className="space-y-4">
-          {/* Mindset - Slimmer padding */}
-          <div className="w-full">
+        <div className="space-y-4 relative z-10">
+          {/* Mindset */}
+          <div className="w-full relative">
             {skills.filter(s => s.label.includes('Mindset')).map((skill) => (
               <motion.div
                 key={skill.label}
@@ -169,16 +225,12 @@ const AboutSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                className="surface-elevated rounded-2xl p-6 md:p-8 card-shadow border border-slate-200/80 relative group"
+                className="surface-elevated rounded-2xl p-5 md:p-6 card-shadow border border-slate-200/80 relative z-10 group"
               >
-                <div className="absolute top-0 right-0 p-6 opacity-[0.04] pointer-events-none transition-opacity group-hover:opacity-[0.08] duration-500">
-                  <img src={getAssetPath("/favicon.png")} alt="" className="w-24 h-24 grayscale brightness-0" />
-                </div>
-                
-                <h3 className="font-display font-bold text-lg text-amber-600 mb-6 flex items-center gap-4">
+                <h3 className="font-display font-bold text-base md:text-lg text-amber-600 mb-4 flex items-center gap-3">
                   {skill.label}
                 </h3>
-                <ul className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 relative z-10">
+                <ul className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 relative z-10">
                   {skill.items.map((item, itemIdx) => (
                     <motion.li
                       key={itemIdx}
@@ -189,11 +241,11 @@ const AboutSection = () => {
                     >
                       {item.includes(': ') ? (
                         <>
-                          <div className="flex items-baseline gap-2.5 mb-2">
-                            <span className="text-amber-600/60 font-display font-semibold text-xs">0{itemIdx + 1}</span>
-                            <span className="text-foreground font-bold text-base">{item.split(': ')[0]}</span>
+                          <div className="flex items-baseline gap-2 mb-1.5">
+                            <span className="text-amber-600/65 font-display font-semibold text-xs">0{itemIdx + 1}</span>
+                            <span className="text-foreground font-bold text-[15px]">{item.split(': ')[0]}</span>
                           </div>
-                          <span className="text-sm text-muted-foreground leading-relaxed font-body block pl-6 border-l-2 border-amber-500/25">
+                          <span className="text-[13.5px] text-muted-foreground leading-[1.65] font-body block pl-3.5 ml-1 border-l-2 border-amber-500/25">
                             {item.split(': ')[1]}
                           </span>
                         </>

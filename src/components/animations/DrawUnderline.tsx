@@ -90,7 +90,7 @@ export const DrawUnderline = ({
   );
 };
 
-/* String/ribbon tying a graceful loop ("くるん") on scroll into view */
+/* Diagonal calligraphic string that sweeps up under "繋ぐ", loops into "。", and exits with a long stylish tail */
 export const KnotUnderline = ({
   children,
   className = "",
@@ -100,65 +100,50 @@ export const KnotUnderline = ({
   className?: string;
   colorClass?: string;
 }) => {
+  const stringPath =
+    "M -10 118 C 62 118, 152 106, 224 88 C 244 83, 248 66, 234 62 C 219 58, 211 74, 223 86 C 242 101, 288 94, 348 62";
+
   return (
-    <span className={`relative inline-flex flex-col items-center ${className}`}>
+    <span className={`relative inline-block pr-[0.68em] ${className}`}>
       {children}
-      <motion.span
-        initial={{ scaleX: 0.94 }}
-        whileInView={{ scaleX: [0.94, 1.04, 1] }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ delay: 1.05, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className={`pointer-events-none absolute -left-[4%] -right-[4%] top-[86%] h-[0.95em] origin-center ${colorClass}`}
+      <span
+        className={`pointer-events-none absolute inset-0 w-full h-full ${colorClass}`}
         aria-hidden="true"
       >
         <svg
-          viewBox="0 0 320 74"
-          preserveAspectRatio="none"
+          viewBox="0 0 265 115"
+          preserveAspectRatio="xMidYMid meet"
           fill="none"
           className="w-full h-full overflow-visible"
         >
-          {/* Soft drop shadow for string depth */}
+          {/* Soft shadow for subtle cord depth */}
           <motion.path
-            d="M8 38 C64 42, 118 46, 152 34 C178 24, 184 6, 160 6 C136 6, 134 26, 154 42 C168 53, 186 56, 194 45 C202 34, 186 22, 174 32 C164 40, 178 52, 206 46 C242 38, 276 32, 312 28"
+            d={stringPath}
             stroke="currentColor"
-            strokeOpacity="0.18"
-            strokeWidth="12"
+            strokeOpacity="0.15"
+            strokeWidth="9.5"
             strokeLinecap="round"
             strokeLinejoin="round"
-            transform="translate(0 4)"
+            transform="translate(0 3)"
             initial={{ pathLength: 0, opacity: 0 }}
             whileInView={{ pathLength: 1, opacity: 1 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 1.25, delay: 0.2, ease: [0.35, 0, 0.2, 1] }}
+            transition={{ duration: 1.2, delay: 0.2, ease: [0.32, 0, 0.18, 1] }}
           />
-          {/* Main string tying a clear "くるん" knot loop */}
+          {/* Main diagonal string -> "。" loop -> long sweeping tail */}
           <motion.path
-            d="M8 38 C64 42, 118 46, 152 34 C178 24, 184 6, 160 6 C136 6, 134 26, 154 42 C168 53, 186 56, 194 45 C202 34, 186 22, 174 32 C164 40, 178 52, 206 46 C242 38, 276 32, 312 28"
+            d={stringPath}
             stroke="currentColor"
-            strokeWidth="8.5"
+            strokeWidth="6.2"
             strokeLinecap="round"
             strokeLinejoin="round"
             initial={{ pathLength: 0, opacity: 0 }}
             whileInView={{ pathLength: 1, opacity: 1 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 1.25, delay: 0.2, ease: [0.35, 0, 0.2, 1] }}
-          />
-          {/* Delicate lighter sheen along the string so overlap reads clearly like a real tied cord */}
-          <motion.path
-            d="M8 38 C64 42, 118 46, 152 34 C178 24, 184 6, 160 6 C136 6, 134 26, 154 42 C168 53, 186 56, 194 45 C202 34, 186 22, 174 32 C164 40, 178 52, 206 46 C242 38, 276 32, 312 28"
-            stroke="#ffd46e"
-            strokeOpacity="0.45"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeDasharray="10 14"
-            initial={{ pathLength: 0, opacity: 0 }}
-            whileInView={{ pathLength: 1, opacity: 1 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 1.25, delay: 0.25, ease: [0.35, 0, 0.2, 1] }}
+            transition={{ duration: 1.2, delay: 0.2, ease: [0.32, 0, 0.18, 1] }}
           />
         </svg>
-      </motion.span>
+      </span>
     </span>
   );
 };

@@ -34,7 +34,7 @@ const ProjectsSection = ({ projects }: ProjectsSectionProps) => {
             className="mb-16"
           >
             <p className="text-[#ef4a23] text-xs font-display font-bold tracking-[0.3em] uppercase mb-4">
-              Projects
+              Personal Projects
             </p>
             <TextReveal
               className="font-display text-[26px] sm:text-4xl md:text-5xl font-bold leading-tight"

@@ -10,8 +10,8 @@ const Navbar = () => {
 
   const navItems = [
     { href: "#about", en: "About", ja: "私について" },
-    { href: "#experience", en: "Experience", ja: "経歴" },
-    { href: "#projects", en: "Works", ja: "自主制作" },
+    { href: "#experience", en: "Works", ja: "実務実績・経歴" },
+    { href: "#projects", en: "Projects", ja: "自主制作" },
     { href: "#visual-archive", en: "Craft", ja: "UIギャラリー" },
   ];
 

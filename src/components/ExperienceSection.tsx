@@ -82,7 +82,7 @@ const ExperienceSection = ({ experiences }: ExperienceSectionProps) => {
             className="mb-16"
           >
             <p className="text-amber-600 text-xs font-display font-bold tracking-[0.3em] uppercase mb-4">
-              Experience <span className="text-amber-600/80 ml-2 font-bold tracking-normal text-sm lowercase leading-none">| 2021 — 2026</span>
+              Works &amp; Experience <span className="text-amber-600/80 ml-2 font-bold tracking-normal text-sm lowercase leading-none">| 2021 — 2026</span>
             </p>
             <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-4">
               <div className="flex flex-col md:flex-row md:items-baseline gap-4">

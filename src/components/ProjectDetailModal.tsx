@@ -1109,8 +1109,11 @@ const ProjectDetailModal = ({ project, isOpen, onClose }: ProjectDetailModalProp
               <X size={20} />
             </motion.button>
 
-            {/* Scrollable Container */}
-            <div className="relative z-10 max-h-[92vh] md:max-h-[90vh] overflow-y-auto w-full">
+            {/* Scrollable Container (data-lenis-prevent allows native wheel/touch scroll inside modal) */}
+            <div
+              data-lenis-prevent
+              className="relative z-10 max-h-[92vh] md:max-h-[90vh] overflow-y-auto overscroll-contain w-full"
+            >
               <div className={`grid gap-0 ${(project.id === 'ainance' || project.id === 'lifebridge' || project.id === 'stock-scout-hub' || project.id === 'earth-scope') ? 'md:grid-cols-12' : 'md:grid-cols-2'}`}>
               {/* Left: Video / Image */}
               <div className={`p-0 md:p-6 flex items-center justify-center ${(project.id === 'ainance' || project.id === 'lifebridge' || project.id === 'stock-scout-hub' || project.id === 'earth-scope') ? 'md:col-span-7' : ''}`}>

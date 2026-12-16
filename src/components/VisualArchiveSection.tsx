@@ -78,7 +78,7 @@ const ARCHIVE_ITEMS: ArchiveItem[] = [
   },
   {
     id: "a6",
-    src: "/experiences/projects/project2_4_hq.png",
+    src: "/experiences/projects/project2_4.png",
     label: "建設DX 現場モバイル",
     tag: "FIELD MOBILE",
     side: "right",
@@ -154,6 +154,50 @@ const ParallaxCard = ({
         {item.tag}
       </div>
     </motion.div>
+  );
+};
+
+const StringHeart = () => {
+  // Diagonal, stylish one-stroke calligraphic string: sweeps up from lower-left -> slanted heart -> long dynamic tail to upper-right
+  const heartPath =
+    "M 2 64 C 22 64, 40 58, 56 50 C 76 36, 86 15, 76 7 C 67 0, 56 10, 54 20 C 51 10, 39 5, 32 14 C 25 23, 35 41, 56 50 C 78 46, 106 34, 138 10";
+
+  return (
+    <motion.span
+      initial={{ scale: 0.94, rotate: -18 }}
+      whileInView={{ scale: [0.94, 1.07, 1], rotate: -18 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ delay: 1.45, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      className="inline-block w-24 h-12 sm:w-28 sm:h-14 align-middle -mt-2 ml-1 shrink-0"
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 144 72" fill="none" className="w-full h-full overflow-visible">
+        <motion.path
+          d={heartPath}
+          stroke="#ef4a23"
+          strokeOpacity="0.22"
+          strokeWidth="7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          transform="translate(0 2.5)"
+          initial={{ pathLength: 0, opacity: 0 }}
+          whileInView={{ pathLength: 1, opacity: 1 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 1.45, delay: 0.3, ease: [0.32, 0, 0.18, 1] }}
+        />
+        <motion.path
+          d={heartPath}
+          stroke="#ef4a23"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={{ pathLength: 0, opacity: 0 }}
+          whileInView={{ pathLength: 1, opacity: 1 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 1.45, delay: 0.3, ease: [0.32, 0, 0.18, 1] }}
+        />
+      </svg>
+    </motion.span>
   );
 };
 
@@ -251,6 +295,23 @@ const VisualArchiveSection = () => {
             <br />
             これまで手がけた実務・自主制作のUIハイライトをまとめました。
           </p>
+
+          {/* Handwritten Thank-You + Diagonal String Heart Animation */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="mt-10 inline-flex flex-col items-center justify-center -rotate-[4deg]"
+          >
+            <span className="font-yomogi font-bold text-[26px] xl:text-[32px] text-[#faf3e4] leading-snug tracking-wide">
+              最後までご覧いただき
+            </span>
+            <span className="inline-flex items-center justify-center font-yomogi font-bold text-[26px] xl:text-[32px] text-[#faf3e4] leading-snug tracking-wide">
+              ありがとうございました
+              <StringHeart />
+            </span>
+          </motion.div>
         </div>
       </div>
 
@@ -279,6 +340,23 @@ const VisualArchiveSection = () => {
           <p className="text-xs sm:text-sm text-[#faf3e4]/70 font-body leading-relaxed">
             余白のリズム、迷わない情報階層、現場で機能する操作性。これまでのUIハイライトです。
           </p>
+
+          {/* Handwritten Thank-You + Diagonal String Heart Animation (Mobile) */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="mt-7 inline-flex flex-col items-center justify-center -rotate-[4deg]"
+          >
+            <span className="font-yomogi font-bold text-xl sm:text-2xl text-[#faf3e4] leading-snug tracking-wide">
+              最後までご覧いただき
+            </span>
+            <span className="inline-flex items-center justify-center font-yomogi font-bold text-xl sm:text-2xl text-[#faf3e4] leading-snug tracking-wide">
+              ありがとうございました
+              <StringHeart />
+            </span>
+          </motion.div>
         </div>
 
         <div className="grid grid-cols-2 gap-4">
