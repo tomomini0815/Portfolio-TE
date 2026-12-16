@@ -94,8 +94,47 @@
 
   html[data-theme="dark"] {
     --foreground: 41 71% 94%;
-    --muted-foreground: 38 25% 72%;
-    --border: 30 12% 24%;
+    --muted-foreground: 38 25% 74%;
+    --border: 30 12% 26%;
+  }
+
+  /* MacBook / iPhone (Display P3 広色域ディスプレイ) 向けの発色・コントラスト補正 */
+  @media (color-gamut: p3) {
+    :root {
+      --background: 40 76% 92%;
+      --foreground: 15 14% 6%;
+      --primary: 11 92% 52%;
+      --secondary: 38 52% 85%;
+      --muted: 38 46% 86%;
+      --muted-foreground: 20 12% 30%;
+      --border: 34 28% 76%;
+      --input: 34 28% 76%;
+      --kolibrie-cream: #f7edd8;
+      --kolibrie-tomato: #f0441a;
+      --shadow-card: 0 10px 32px -8px rgba(20, 17, 16, 0.13), 0 2px 8px -1px rgba(20, 17, 16, 0.06);
+    }
+
+    @supports (color: color(display-p3 1 0 0)) {
+      :root {
+        --gradient-warm: linear-gradient(
+          135deg,
+          color(display-p3 0.94 0.27 0.11),
+          color(display-p3 0.96 0.49 0.12)
+        );
+      }
+
+      .text-\[\#ef4a23\] {
+        color: color(display-p3 0.94 0.27 0.11);
+      }
+
+      .bg-\[\#ef4a23\] {
+        background-color: color(display-p3 0.94 0.27 0.11);
+      }
+
+      .bg-\[\#faf3e4\] {
+        background-color: color(display-p3 0.968 0.933 0.855);
+      }
+    }
   }
 
   html[data-theme="dark"] body,
