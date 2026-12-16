@@ -2,147 +2,124 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Loader2, Download } from "lucide-react";
 import { useExcelDownload } from "@/hooks/useExcelDownload";
+import { DrawUnderline } from "./animations/DrawUnderline";
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { downloadExcel, isExporting } = useExcelDownload();
 
+  const navItems = [
+    { href: "#about", en: "About", ja: "私について" },
+    { href: "#experience", en: "Experience", ja: "経歴" },
+    { href: "#projects", en: "Works", ja: "自主制作" },
+    { href: "#visual-archive", en: "Craft", ja: "UIギャラリー" },
+  ];
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-40 bg-background/80 backdrop-blur-lg border-b border-border/50">
-      <div className="container flex items-center justify-between h-16">
-        <a href="/" className="font-display font-bold text-lg tracking-tight">
-          Portfolio<span className="text-primary">.</span>
+    <nav className="fixed top-0 left-0 right-0 z-50 pointer-events-none px-4 sm:px-6 py-4">
+      <div className="max-w-[1440px] mx-auto flex items-center justify-between relative">
+        {/* Left: Editorial Script Logo */}
+        <a
+          href="#"
+          className="pointer-events-auto inline-block font-yellowtail text-3xl sm:text-4xl text-[#ef4a23] leading-none -rotate-[6deg] origin-left hover:scale-105 transition-transform drop-shadow-xs"
+        >
+          Portfolio<span className="text-[#141110]">.</span>
         </a>
 
-        {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-6">
-          <a href="#experience" className="group flex flex-col items-center transition-opacity hover:opacity-80">
-            <span className="text-sm font-display leading-tight text-foreground">Experience</span>
-            <span className="text-[10px] font-body tracking-wider mt-0.5 text-muted-foreground">経歴</span>
-          </a>
-          <a href="#projects" className="group flex flex-col items-center transition-opacity hover:opacity-80">
-            <span className="text-sm font-display leading-tight text-foreground">Projects</span>
-            <span className="text-[10px] font-body tracking-wider mt-0.5 text-muted-foreground">自主制作</span>
-          </a>
-          <a href="#about" className="group flex flex-col items-center transition-opacity hover:opacity-80">
-            <span className="text-sm font-display leading-tight text-foreground">About</span>
-            <span className="text-[10px] font-body tracking-wider mt-0.5 text-muted-foreground">私について</span>
-          </a>
+        {/* Center: Kolibrie-style Floating White Pill Nav */}
+        <div className="hidden md:flex pointer-events-auto absolute left-1/2 -translate-x-1/2 items-center gap-7 h-11 px-6 rounded-full bg-white/95 backdrop-blur-md border border-[#141110]/10 shadow-[0_6px_24px_-8px_rgba(20,17,16,0.12)]">
+          {navItems.map((item, idx) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="group inline-flex items-center text-[#141110]"
+            >
+              <DrawUnderline variantIndex={idx}>
+                <span className="font-editorial uppercase text-[14px] tracking-tight leading-none">
+                  {item.en}
+                </span>
+              </DrawUnderline>
+            </a>
+          ))}
+        </div>
 
-          {/* PDF Portfolio Button (Disabled) */}
-          <button
-            type="button"
-            disabled
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full font-display font-medium text-xs tracking-tight bg-amber-400/10 text-amber-400/60 border border-amber-400/20 opacity-60 cursor-not-allowed select-none"
-            title="PORTFOLIO（PDF）は現在準備中です"
-          >
-            <Download size={13} />
-            <span>PORTFOLIO（PDF）</span>
-          </button>
-
-          {/* Excel Download button – desktop (Elite Premium Style) */}
+        {/* Right: Excel Skill Sheet Button (Kolibrie Contact-pill style with tomato dot) */}
+        <div className="hidden md:flex pointer-events-auto items-center">
           <motion.button
             onClick={downloadExcel}
             disabled={isExporting}
-            whileHover={{ scale: isExporting ? 1 : 1.05 }}
+            whileHover={{ scale: isExporting ? 1 : 1.04 }}
             whileTap={{ scale: isExporting ? 1 : 0.97 }}
-            className="relative inline-flex items-center gap-2 bg-white text-slate-900 px-4 py-2 rounded-full font-display font-medium text-xs tracking-tight shadow-[0_0_20px_-5px_rgba(245,158,11,0.3)] hover:shadow-[0_0_25px_-5px_rgba(245,158,11,0.5)] transition-all disabled:opacity-60 disabled:cursor-not-allowed overflow-hidden cursor-pointer"
+            className="inline-flex items-center gap-2.5 h-11 px-5 rounded-full bg-white/95 hover:bg-white text-[#141110] border border-[#141110]/10 shadow-[0_6px_24px_-8px_rgba(20,17,16,0.14)] font-editorial text-xs uppercase tracking-wide transition-all disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
             aria-label="Download Excel"
           >
-            <motion.span
-              className="absolute inset-0 bg-primary/5"
-              initial={{ x: "-100%" }}
-              whileHover={{ x: "100%" }}
-              transition={{ duration: 0.5 }}
-            />
+            <span className="w-2 h-2 rounded-full bg-[#ef4a23] shrink-0" />
             {isExporting ? (
-              <Loader2 size={14} className="animate-spin relative z-10" />
+              <Loader2 size={14} className="animate-spin text-[#ef4a23]" />
             ) : (
-              <Download size={14} className="relative z-10" />
+              <Download size={14} className="text-[#141110]" />
             )}
-            <span className="relative z-10">{isExporting ? "生成中..." : "スキルシート（Excel）"}</span>
+            <span className="font-sans font-bold normal-case text-xs tracking-tight">
+              {isExporting ? "生成中..." : "スキルシート (Excel)"}
+            </span>
           </motion.button>
         </div>
 
         {/* Mobile toggle */}
         <button
-          onClick={(e) => { e.stopPropagation(); setMobileOpen(!mobileOpen); }}
-          className="md:hidden p-3 -mr-2 text-muted-foreground relative z-50 pointer-events-auto active:bg-white/10 rounded-full transition-colors"
+          onClick={(e) => {
+            e.stopPropagation();
+            setMobileOpen(!mobileOpen);
+          }}
+          className="md:hidden pointer-events-auto p-2.5 rounded-full bg-white/95 border border-[#141110]/10 text-[#141110] shadow-sm transition-colors"
           type="button"
           aria-label="Toggle mobile menu"
         >
-          {mobileOpen ? <X size={24} className="pointer-events-none" /> : <Menu size={24} className="pointer-events-none" />}
+          {mobileOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="md:hidden border-t border-border overflow-hidden"
+            className="md:hidden pointer-events-auto mt-3 rounded-2xl bg-white/95 backdrop-blur-lg border border-[#141110]/10 shadow-xl overflow-hidden"
           >
-            <div className="container py-4 flex flex-col gap-1">
-              <a 
-                href="#experience"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setMobileOpen(false);
-                  setTimeout(() => document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' }), 100);
-                }}
-                className="flex flex-col py-3 px-2 rounded-md active:bg-white/10 transition-colors"
-              >
-                <span className="text-sm font-display leading-tight text-foreground">Experience</span>
-                <span className="text-[10px] text-muted-foreground tracking-wider mt-0.5">経歴</span>
-              </a>
-              <a 
-                href="#projects"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setMobileOpen(false);
-                  setTimeout(() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }), 100);
-                }}
-                className="flex flex-col py-3 px-2 rounded-md active:bg-white/10 transition-colors"
-              >
-                <span className="text-sm font-display leading-tight text-foreground">Projects</span>
-                <span className="text-[10px] text-muted-foreground tracking-wider mt-0.5">自主制作</span>
-              </a>
-              <a 
-                href="#about"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setMobileOpen(false);
-                  setTimeout(() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }), 100);
-                }}
-                className="flex flex-col py-3 px-2 rounded-md active:bg-white/10 transition-colors"
-              >
-                <span className="text-sm font-display leading-tight text-foreground">About</span>
-                <span className="text-[10px] text-muted-foreground tracking-wider mt-0.5">私について</span>
-              </a>
+            <div className="p-4 flex flex-col gap-1">
+              {navItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setMobileOpen(false);
+                    const id = item.href.replace("#", "");
+                    setTimeout(
+                      () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }),
+                      100
+                    );
+                  }}
+                  className="flex items-baseline justify-between py-3 px-3 rounded-xl hover:bg-[#faf3e4] transition-colors"
+                >
+                  <span className="font-editorial uppercase text-base text-[#141110]">
+                    {item.en}
+                  </span>
+                  <span className="text-[11px] text-[#141110]/55 font-body">{item.ja}</span>
+                </a>
+              ))}
 
-              {/* PDF Portfolio button – mobile (Disabled) */}
               <button
-                type="button"
-                disabled
-                className="mt-2 flex items-center justify-center gap-2 bg-amber-400/10 text-amber-300/60 border border-amber-400/20 px-4 py-3 rounded-xl font-display font-medium text-sm tracking-tight w-full opacity-60 cursor-not-allowed select-none"
-                title="PORTFOLIO（PDF）は現在準備中です"
-              >
-                <Download size={16} />
-                PORTFOLIO（PDF）
-              </button>
-
-              {/* Excel Download button – mobile (Elite Premium Style) */}
-              <button
-                onClick={() => { setMobileOpen(false); downloadExcel(); }}
+                onClick={() => {
+                  setMobileOpen(false);
+                  downloadExcel();
+                }}
                 disabled={isExporting}
-                className="mt-2 flex items-center justify-center gap-2 bg-white text-slate-900 px-4 py-3 rounded-xl font-display font-medium text-sm tracking-tight shadow-[0_0_20px_-5px_rgba(245,158,11,0.3)] disabled:opacity-60 disabled:cursor-not-allowed w-full"
+                className="mt-2 flex items-center justify-center gap-2 bg-[#141110] text-[#faf3e4] px-4 py-3 rounded-xl font-bold text-sm disabled:opacity-60 w-full"
               >
-                {isExporting ? (
-                  <Loader2 size={16} className="animate-spin" />
-                ) : (
-                  <Download size={16} />
-                )}
+                {isExporting ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
                 {isExporting ? "生成中..." : "スキルシート（Excel）"}
               </button>
             </div>

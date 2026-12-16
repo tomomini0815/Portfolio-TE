@@ -1,15 +1,22 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { CoverPdfSheet } from '@/components/pdf/CoverPdfSheet';
 import { ProfilePdfSheet } from '@/components/pdf/ProfilePdfSheet';
 import { IndexPdfSheet } from '@/components/pdf/IndexPdfSheet';
 import { CaseStudy01Part1, CaseStudy01Part2 } from '@/components/pdf/CaseStudy01';
-import { CaseStudy02Part1, CaseStudy02Part2, CaseStudy02Part3 } from '@/components/pdf/CaseStudy02';
+import {
+  CaseStudy02Part1,
+  CaseStudy02Part2,
+  CaseStudy02Part3,
+  CaseStudy02Part4,
+} from '@/components/pdf/CaseStudy02';
 import {
   CaseStudy03Part1,
   CaseStudy03Part2,
+  CaseStudy03Part3,
   CaseStudy04Part1,
   CaseStudy04Part2,
+  CaseStudy04Part3,
   CaseStudy05Part1,
   CaseStudy05Part2,
 } from '@/components/pdf/CaseStudySingle';
@@ -17,9 +24,14 @@ import {
   PersonalProjectPart1,
   PersonalProjectPart2,
 } from '@/components/pdf/PersonalProjectEarthScope';
-import { ArrowLeft, CheckSquare, Square, Download, Printer } from 'lucide-react';
+import { ArrowLeft, CheckSquare, Square, Download, Printer, FileDown } from 'lucide-react';
+import { getAssetPath } from '@/lib/utils';
 
 export const PortfolioPdf: React.FC = () => {
+  // ?variant=simple でシンプル版（装飾控えめ）レイアウトに切替
+  const [searchParams] = useSearchParams();
+  const isSimple = searchParams.get('variant') === 'simple';
+
   // Selection state for pages/cases
   const [includeCover, setIncludeCover] = useState(true);
   const [includeProfile, setIncludeProfile] = useState(true);
@@ -91,35 +103,85 @@ export const PortfolioPdf: React.FC = () => {
     (includeProfile ? 1 : 0) +
     (includeIndex ? 1 : 0) +
     (includeCase1 ? 2 : 0) +
-    (includeCase2 ? 3 : 0) +
-    (includeCase3 ? 2 : 0) +
-    (includeCase4 ? 2 : 0) +
+    (includeCase2 ? 4 : 0) +
+    (includeCase3 ? 3 : 0) +
+    (includeCase4 ? 3 : 0) +
     (includeCase5 ? 2 : 0) +
     (includePersonal ? 2 : 0);
 
   return (
-    <div className="min-h-screen bg-[#E5E9EE] text-neutral-900 py-8 px-4 font-sans print:p-0 print:m-0 print:min-h-0 print:bg-white">
+    <div className={`${isSimple ? 'pdf-simple ' : ''}min-h-screen bg-[#E5E9EE] text-neutral-900 py-8 px-4 font-sans print:p-0 print:m-0 print:min-h-0 print:bg-white`}>
       {/* ── Non-printable Control Toolbar ── */}
       <div data-pdf-hide className="max-w-6xl mx-auto mb-8">
         <div className="bg-white border border-neutral-300 rounded-2xl p-6 shadow-xl text-neutral-800">
           <div className="border-b border-neutral-200 pb-4 mb-4 space-y-3">
             {/* Top Row: Return to Portfolio (Left) & Save PDF (Right) */}
             <div className="flex items-center justify-between gap-4">
-              <Link
-                to="/"
-                className="flex items-center gap-2 text-xs font-bold text-neutral-600 hover:text-neutral-900 transition-colors bg-neutral-100 hover:bg-neutral-200 px-3.5 py-2 rounded-lg border border-neutral-200 shrink-0"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" /> ポートフォリオに戻る
-              </Link>
+              <div className="flex items-center gap-2">
+                <Link
+                  to="/"
+                  className="flex items-center gap-2 text-xs font-bold text-neutral-600 hover:text-neutral-900 transition-colors bg-neutral-100 hover:bg-neutral-200 px-3.5 py-2 rounded-lg border border-neutral-200 shrink-0"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" /> ポートフォリオに戻る
+                </Link>
 
-              {/* Print / Save PDF Button */}
-              <button
-                onClick={handlePrintAll}
-                disabled={totalPages === 0}
-                className="flex items-center gap-2 text-xs font-bold px-6 py-2.5 rounded-xl bg-[#00BFA5] hover:bg-[#00A892] text-white shadow-lg shadow-[#00BFA5]/25 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
-              >
-                <Download className="w-4 h-4" /> 選択中のスライド（全 {totalPages} ページ）をPDF保存
-              </button>
+                <Link
+                  to="/pdf-hq"
+                  className="flex items-center gap-1.5 text-xs font-bold text-neutral-800 hover:text-black transition-colors bg-amber-100 hover:bg-amber-200 px-3.5 py-2 rounded-lg border border-amber-300 shrink-0"
+                >
+                  <FileDown className="w-3.5 h-3.5 text-amber-700" /> メリハリ・大画面版 (全17頁)
+                </Link>
+
+                {isSimple ? (
+                  <Link
+                    to="/pdf"
+                    className="flex items-center gap-1.5 text-xs font-bold text-neutral-700 hover:text-black transition-colors bg-neutral-100 hover:bg-neutral-200 px-3.5 py-2 rounded-lg border border-neutral-300 shrink-0"
+                  >
+                    通常装飾版へ切替
+                  </Link>
+                ) : (
+                  <Link
+                    to="/pdf?variant=simple"
+                    className="flex items-center gap-1.5 text-xs font-bold text-neutral-700 hover:text-black transition-colors bg-neutral-100 hover:bg-neutral-200 px-3.5 py-2 rounded-lg border border-neutral-300 shrink-0"
+                  >
+                    シンプル版へ切替
+                  </Link>
+                )}
+              </div>
+
+              <div className="flex items-center gap-2.5">
+                {/* Direct Download Button */}
+                <a
+                  href={getAssetPath('/Portfolio_TE_Simple.pdf')}
+                  download="Portfolio_TE_Simple.pdf"
+                  className={`flex items-center gap-2 text-xs font-bold px-4 py-2.5 rounded-xl border transition-all shrink-0 cursor-pointer ${
+                    isSimple
+                      ? 'bg-neutral-900 hover:bg-neutral-800 text-white shadow-md'
+                      : 'bg-white hover:bg-neutral-50 text-neutral-800 border-neutral-300'
+                  }`}
+                  title="英語装飾や枠線を抑えたすっきりしたシンプル版PDF"
+                >
+                  <FileDown className="w-4 h-4" /> シンプル版PDF (19頁)
+                </a>
+
+                <a
+                  href={getAssetPath('/Portfolio_TE_Preview.pdf')}
+                  download="Portfolio_TE_Full.pdf"
+                  className="flex items-center gap-2 text-xs font-bold px-4 py-2.5 rounded-xl bg-[#0284C7] hover:bg-[#0275af] text-white shadow-md shadow-[#0284C7]/20 transition-all shrink-0 cursor-pointer"
+                  title="生成済みPDFファイルを直接ダウンロード（リンク遷移可能）"
+                >
+                  <FileDown className="w-4 h-4" /> 通常版PDF (19頁)
+                </a>
+
+                {/* Print / Save PDF Button */}
+                <button
+                  onClick={handlePrintAll}
+                  disabled={totalPages === 0}
+                  className="flex items-center gap-2 text-xs font-bold px-5 py-2.5 rounded-xl bg-[#00BFA5] hover:bg-[#00A892] text-white shadow-lg shadow-[#00BFA5]/25 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+                >
+                  <Printer className="w-4 h-4" /> 選択スライドを印刷/PDF保存（全 {totalPages} ページ）
+                </button>
+              </div>
             </div>
 
             {/* Title & Description */}
@@ -128,7 +190,7 @@ export const PortfolioPdf: React.FC = () => {
                 ポートフォリオPDF版
               </h1>
               <p className="text-xs text-neutral-500 mt-0.5">
-                実務実績5件に加え、高度なフロントエンド・3Dデータ可視化力を実証する自主制作「EarthScope」を完全収録
+                実務実績5件に加え、高度なフロントエンド・3Dデータ可視化力を実証する自主制作「EarthScope」を完全収録（全19ページ・大画面高解像度レイアウト）
               </p>
             </div>
           </div>
@@ -214,7 +276,7 @@ export const PortfolioPdf: React.FC = () => {
                 }`}
               >
                 {includeCase2 ? <CheckSquare className="w-3.5 h-3.5" /> : <Square className="w-3.5 h-3.5" />}
-                02 建設DX SaaS (P.06—08, 3頁)
+                02 建設DX SaaS (P.06—09, 4頁)
               </button>
 
               <button
@@ -226,7 +288,7 @@ export const PortfolioPdf: React.FC = () => {
                 }`}
               >
                 {includeCase3 ? <CheckSquare className="w-3.5 h-3.5" /> : <Square className="w-3.5 h-3.5" />}
-                03 アパレル企業 (P.09—10, 2頁)
+                03 アパレル企業 (P.10—12, 3頁)
               </button>
 
               <button
@@ -238,7 +300,7 @@ export const PortfolioPdf: React.FC = () => {
                 }`}
               >
                 {includeCase4 ? <CheckSquare className="w-3.5 h-3.5" /> : <Square className="w-3.5 h-3.5" />}
-                04 翻訳アプリ (P.11—12, 2頁)
+                04 翻訳アプリ (P.13—15, 3頁)
               </button>
 
               <button
@@ -250,7 +312,7 @@ export const PortfolioPdf: React.FC = () => {
                 }`}
               >
                 {includeCase5 ? <CheckSquare className="w-3.5 h-3.5" /> : <Square className="w-3.5 h-3.5" />}
-                05 安全運転支援 (P.13—14, 2頁)
+                05 安全運転支援 (P.16—17, 2頁)
               </button>
 
               <button
@@ -262,7 +324,7 @@ export const PortfolioPdf: React.FC = () => {
                 }`}
               >
                 {includePersonal ? <CheckSquare className="w-3.5 h-3.5" /> : <Square className="w-3.5 h-3.5" />}
-                06 自主制作 EarthScope (P.15—16, 2頁)
+                06 自主制作 EarthScope (P.18—19, 2頁)
               </button>
             </div>
           </div>
@@ -280,95 +342,104 @@ export const PortfolioPdf: React.FC = () => {
             {/* Page 01: Cover */}
             {includeCover && (
               <div className="pdf-sheet-wrapper">
-                <CoverPdfSheet onPrintSingle={() => handlePrintSingle('cover')} />
+                <CoverPdfSheet onPrintSingle={() => handlePrintSingle('cover')} isSimple={isSimple} />
               </div>
             )}
 
             {/* Page 02: Profile & Capabilities */}
             {includeProfile && (
               <div className="pdf-sheet-wrapper">
-                <ProfilePdfSheet onPrintSingle={() => handlePrintSingle('profile')} />
+                <ProfilePdfSheet onPrintSingle={() => handlePrintSingle('profile')} isSimple={isSimple} />
               </div>
             )}
 
             {/* Page 03: Index */}
             {includeIndex && (
               <div className="pdf-sheet-wrapper">
-                <IndexPdfSheet onPrintSingle={() => handlePrintSingle('index')} />
+                <IndexPdfSheet onPrintSingle={() => handlePrintSingle('index')} isSimple={isSimple} />
               </div>
             )}
 
-            {/* Case Study 01 (Page 04 & 05) */}
+            {/* Case Study 01 (Page 04, 05) */}
             {includeCase1 && (
               <>
                 <div className="pdf-sheet-wrapper">
-                  <CaseStudy01Part1 onPrintSingle={() => handlePrintSingle('c1')} />
+                  <CaseStudy01Part1 onPrintSingle={() => handlePrintSingle('c1')} isSimple={isSimple} />
                 </div>
                 <div className="pdf-sheet-wrapper">
-                  <CaseStudy01Part2 onPrintSingle={() => handlePrintSingle('c1')} />
+                  <CaseStudy01Part2 onPrintSingle={() => handlePrintSingle('c1')} isSimple={isSimple} />
                 </div>
               </>
             )}
 
-            {/* Case Study 02 (Page 05, 06, 07) */}
+            {/* Case Study 02 (Page 06, 07, 08, 09) */}
             {includeCase2 && (
               <>
                 <div className="pdf-sheet-wrapper">
-                  <CaseStudy02Part1 onPrintSingle={() => handlePrintSingle('c2')} />
+                  <CaseStudy02Part1 onPrintSingle={() => handlePrintSingle('c2')} isSimple={isSimple} />
                 </div>
                 <div className="pdf-sheet-wrapper">
-                  <CaseStudy02Part2 onPrintSingle={() => handlePrintSingle('c2')} />
+                  <CaseStudy02Part2 onPrintSingle={() => handlePrintSingle('c2')} isSimple={isSimple} />
                 </div>
                 <div className="pdf-sheet-wrapper">
-                  <CaseStudy02Part3 onPrintSingle={() => handlePrintSingle('c2')} />
+                  <CaseStudy02Part3 onPrintSingle={() => handlePrintSingle('c2')} isSimple={isSimple} />
+                </div>
+                <div className="pdf-sheet-wrapper">
+                  <CaseStudy02Part4 onPrintSingle={() => handlePrintSingle('c2')} isSimple={isSimple} />
                 </div>
               </>
             )}
 
-            {/* Case Study 03 (Page 08 & 09) */}
+            {/* Case Study 03 (Page 10, 11, 12) */}
             {includeCase3 && (
               <>
                 <div className="pdf-sheet-wrapper">
-                  <CaseStudy03Part1 onPrintSingle={() => handlePrintSingle('c3')} />
+                  <CaseStudy03Part1 onPrintSingle={() => handlePrintSingle('c3')} isSimple={isSimple} />
                 </div>
                 <div className="pdf-sheet-wrapper">
-                  <CaseStudy03Part2 onPrintSingle={() => handlePrintSingle('c3')} />
+                  <CaseStudy03Part2 onPrintSingle={() => handlePrintSingle('c3')} isSimple={isSimple} />
+                </div>
+                <div className="pdf-sheet-wrapper">
+                  <CaseStudy03Part3 onPrintSingle={() => handlePrintSingle('c3')} isSimple={isSimple} />
                 </div>
               </>
             )}
 
-            {/* Case Study 04 (Page 10 & 11) */}
+            {/* Case Study 04 (Page 13, 14, 15) */}
             {includeCase4 && (
               <>
                 <div className="pdf-sheet-wrapper">
-                  <CaseStudy04Part1 onPrintSingle={() => handlePrintSingle('c4')} />
+                  <CaseStudy04Part1 onPrintSingle={() => handlePrintSingle('c4')} isSimple={isSimple} />
                 </div>
                 <div className="pdf-sheet-wrapper">
-                  <CaseStudy04Part2 onPrintSingle={() => handlePrintSingle('c4')} />
+                  <CaseStudy04Part2 onPrintSingle={() => handlePrintSingle('c4')} isSimple={isSimple} />
+                </div>
+                <div className="pdf-sheet-wrapper">
+                  <CaseStudy04Part3 onPrintSingle={() => handlePrintSingle('c4')} isSimple={isSimple} />
                 </div>
               </>
             )}
 
-            {/* Case Study 05 (Page 13 & 14) */}
+            {/* Case Study 05 (Page 16, 17) */}
             {includeCase5 && (
               <>
                 <div className="pdf-sheet-wrapper">
-                  <CaseStudy05Part1 onPrintSingle={() => handlePrintSingle('c5')} />
+                  <CaseStudy05Part1 onPrintSingle={() => handlePrintSingle('c5')} isSimple={isSimple} />
                 </div>
                 <div className="pdf-sheet-wrapper">
-                  <CaseStudy05Part2 onPrintSingle={() => handlePrintSingle('c5')} />
+                  <CaseStudy05Part2 onPrintSingle={() => handlePrintSingle('c5')} isSimple={isSimple} />
                 </div>
               </>
             )}
 
-            {/* Personal Project: EarthScope (Page 15 & 16) */}
+            {/* Personal Project: EarthScope (Page 18, 19) */}
             {includePersonal && (
               <>
                 <div className="pdf-sheet-wrapper">
-                  <PersonalProjectPart1 onPrintSingle={() => handlePrintSingle('personal')} />
+                  <PersonalProjectPart1 onPrintSingle={() => handlePrintSingle('personal')} isSimple={isSimple} />
                 </div>
                 <div className="pdf-sheet-wrapper">
-                  <PersonalProjectPart2 onPrintSingle={() => handlePrintSingle('personal')} />
+                  <PersonalProjectPart2 onPrintSingle={() => handlePrintSingle('personal')} isSimple={isSimple} />
                 </div>
               </>
             )}

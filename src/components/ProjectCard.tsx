@@ -77,26 +77,27 @@ const ProjectCard = ({ project, index, onImageClick, onOpenDetail }: ProjectCard
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
-      className={`group surface-elevated rounded-2xl overflow-hidden card-shadow hover:shadow-2xl ${glow} transition-all duration-500 cursor-pointer`}
+      className={`group surface-elevated border border-slate-200/80 rounded-2xl overflow-hidden card-shadow hover:shadow-2xl ${glow} transition-all duration-500 cursor-pointer`}
       onClick={() => onOpenDetail(project)}
     >
       {/* Image area with parallax */}
       <div
-        className={`${imageAreaClass} bg-secondary relative overflow-hidden`}
+        className={`${imageAreaClass} ${project.id === 'ainance' ? 'bg-white' : 'bg-secondary'} relative overflow-hidden`}
         data-cursor-text="VIEW"
+        data-cursor-marquee-text="VIEW CASE →"
       >
         {hasImages ? (
           <motion.img
             src={getAssetPath(previewImage)}
             alt={project.title}
-            className={`w-full h-full object-top render-crisp ${
-              project.id === 'stock-scout-hub' ? 'object-contain' : 'object-cover'
+            className={`w-full h-full render-crisp ${
+              project.id === 'ainance'
+                ? 'object-contain object-center p-2'
+                : project.id === 'lifebridge' || project.id === 'stock-scout-hub' || project.id === 'earth-scope'
+                  ? 'object-cover object-center'
+                  : 'object-cover object-top'
             }`}
-            style={{ 
-              imageRendering: '-webkit-optimize-contrast' as any,
-              clipPath: project.id === 'lifebridge' ? 'inset(0 2px 0 0)' : undefined 
-            }}
-            whileHover={{ scale: 1.08 }}
+            whileHover={{ scale: 1.04 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           />
         ) : (

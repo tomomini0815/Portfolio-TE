@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Bebas+Neue&family=Alex+Brush&family=Caveat:wght@600;700&family=Great+Vibes&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Playfair:opsz,wdth,wght@5..1200,87.5..112.5,300..700&family=Yellowtail&family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Bebas+Neue&family=Alex+Brush&family=Caveat:wght@600;700&family=Great+Vibes&family=Klee+One:wght@400;600&family=Yusei+Magic&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -13,57 +13,114 @@
 .font-caveat {
   font-family: 'Caveat', cursive;
 }
+.font-handwriting {
+  font-family: 'Klee One', 'Caveat', 'Noto Sans JP', cursive;
+}
+.font-handwriting-bold {
+  font-family: 'Yusei Magic', 'Klee One', 'Noto Sans JP', cursive;
+}
+.font-editorial {
+  font-family: 'Archivo', 'Space Grotesk', 'Noto Sans JP', sans-serif;
+  font-variation-settings: "wght" 700, "wdth" 74;
+}
+.font-editorial-serif {
+  font-family: 'Playfair', Georgia, serif;
+  font-variation-settings: "wght" 300, "wdth" 87.5, "opsz" 120;
+}
+.font-yellowtail {
+  font-family: 'Yellowtail', cursive;
+}
 
 @layer base {
   :root {
-    --background: 240 6% 7%;
-    --foreground: 45 30% 92%;
+    --background: 41 71% 94%;
+    --foreground: 15 11% 7%;
 
-    --card: 240 5% 11%;
-    --card-foreground: 45 30% 92%;
+    --card: 0 0% 100%;
+    --card-foreground: 15 11% 7%;
 
-    --popover: 240 5% 11%;
-    --popover-foreground: 45 30% 92%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 15 11% 7%;
 
-    --primary: 38 90% 58%;
-    --primary-foreground: 240 6% 7%;
+    --primary: 12 86% 54%;
+    --primary-foreground: 41 71% 94%;
 
-    --secondary: 240 4% 16%;
-    --secondary-foreground: 45 20% 80%;
+    --secondary: 39 45% 89%;
+    --secondary-foreground: 15 11% 15%;
 
-    --muted: 240 4% 16%;
-    --muted-foreground: 240 5% 50%;
+    --muted: 39 38% 89%;
+    --muted-foreground: 20 8% 38%;
 
-    --accent: 38 90% 58%;
-    --accent-foreground: 240 6% 7%;
+    --accent: 12 86% 54%;
+    --accent-foreground: 41 71% 94%;
 
     --destructive: 0 72% 51%;
-    --destructive-foreground: 45 30% 92%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 240 4% 18%;
-    --input: 240 4% 18%;
-    --ring: 38 90% 58%;
+    --border: 35 24% 83%;
+    --input: 35 24% 83%;
+    --ring: 12 86% 54%;
 
     --radius: 0.75rem;
 
-    --sidebar-background: 240 6% 7%;
-    --sidebar-foreground: 45 30% 92%;
-    --sidebar-primary: 38 90% 58%;
-    --sidebar-primary-foreground: 240 6% 7%;
-    --sidebar-accent: 240 4% 16%;
-    --sidebar-accent-foreground: 45 30% 92%;
-    --sidebar-border: 240 4% 18%;
-    --sidebar-ring: 38 90% 58%;
+    --sidebar-background: 41 71% 94%;
+    --sidebar-foreground: 15 11% 7%;
+    --sidebar-primary: 12 86% 54%;
+    --sidebar-primary-foreground: 41 71% 94%;
+    --sidebar-accent: 39 45% 89%;
+    --sidebar-accent-foreground: 15 11% 7%;
+    --sidebar-border: 35 24% 83%;
+    --sidebar-ring: 12 86% 54%;
 
-    /* Custom tokens */
-    --surface-elevated: 240 5% 13%;
-    --surface-hover: 240 4% 20%;
-    --text-dim: 240 5% 40%;
-    --gradient-warm: linear-gradient(135deg, hsl(38 90% 58%), hsl(20 90% 50%));
-    --gradient-subtle: linear-gradient(180deg, hsl(240 5% 13%), hsl(240 6% 7%));
-    --shadow-glow: 0 0 40px -10px hsl(38 90% 58% / 0.3);
-    --shadow-card: 0 8px 32px -8px hsl(0 0% 0% / 0.5);
+    /* Kolibrie-inspired editorial palette tokens */
+    --kolibrie-cream: #faf3e4;
+    --kolibrie-ink: #141110;
+    --kolibrie-tomato: #ef4a23;
+    --kolibrie-butter: #ffd46e;
+    --kolibrie-sky: #8fc6e8;
+    --kolibrie-pink: #f6a9c2;
+    --kolibrie-sage: #b9c48a;
+    --kolibrie-night: #141110;
+
+    /* Custom tokens (Warm Cream Light Mode) */
+    --surface-elevated: 0 0% 100%;
+    --surface-hover: 39 45% 92%;
+    --text-dim: 20 8% 48%;
+    --gradient-warm: linear-gradient(135deg, #ef4a23, #f58220);
+    --gradient-subtle: linear-gradient(180deg, #ffffff, #faf3e4);
+    --shadow-glow: 0 10px 35px -10px rgba(239, 74, 35, 0.28);
+    --shadow-card: 0 8px 30px -8px rgba(20, 17, 16, 0.08), 0 2px 6px -1px rgba(20, 17, 16, 0.04);
   }
+
+  html[data-theme="dark"] {
+    --foreground: 41 71% 94%;
+    --muted-foreground: 38 25% 72%;
+    --border: 30 12% 24%;
+  }
+
+  html[data-theme="dark"] body,
+  html[data-theme="dark"] #portfolio-content {
+    background-color: #141110 !important;
+    color: #faf3e4;
+  }
+
+  body,
+  #portfolio-content {
+    transition: background-color 0.7s cubic-bezier(0.65, 0.05, 0, 1), color 0.7s cubic-bezier(0.65, 0.05, 0, 1);
+  }
+}
+
+@keyframes cursor-marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-cursor-marquee {
+  animation: cursor-marquee-scroll 2.8s linear infinite;
 }
 
 @layer base {
@@ -131,8 +188,7 @@
   }
 
   .render-crisp {
-    image-rendering: -webkit-optimize-contrast;
-    image-rendering: crisp-edges;
+    image-rendering: auto;
   }
 }
 
@@ -252,6 +308,10 @@
     width: 297mm !important;
   }
 
+  .pdf-document-container.is-portrait {
+    width: 210mm !important;
+  }
+
   .pdf-sheet-wrapper {
     page-break-after: always !important;
     break-after: page !important;
@@ -265,6 +325,12 @@
     box-sizing: border-box !important;
     overflow: hidden !important;
     background-color: #ffffff !important;
+  }
+
+  .pdf-sheet-wrapper.is-portrait {
+    width: 210mm !important;
+    height: 297mm !important;
+    max-height: 297mm !important;
   }
 
   .pdf-sheet-wrapper:first-child {
@@ -298,15 +364,27 @@
     color: #222222 !important;
   }
 
+  .pdf-sheet.a4-portrait {
+    width: 210mm !important;
+    height: 297mm !important;
+    max-height: 297mm !important;
+    padding: 10mm 12mm !important;
+  }
+
   .pdf-sheet.cover-sheet {
     background-color: #0b1924 !important;
     color: #ffffff !important;
     padding: 0 !important;
   }
 
-  /* Page size: exact A4 landscape with 0 margin */
+  /* Page size: default A4 landscape with 0 margin */
   @page {
     size: A4 landscape;
+    margin: 0;
+  }
+
+  @page portrait-page {
+    size: A4 portrait;
     margin: 0;
   }
 }
@@ -321,4 +399,94 @@
   box-sizing: border-box;
 }
 
+.pdf-sheet.a4-portrait {
+  width: 100%;
+  max-width: 820px;
+  aspect-ratio: 210 / 297;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
 
+
+
+
+/* ─── Simple Variant (装飾控えめ版PDF) ─────────────────────────────────────── */
+/* 既存のスタイルは変更せず、.pdf-simple 配下のシートだけ装飾を削ぎ落とす。 */
+.pdf-simple .pdf-sheet,
+.pdf-simple .pdf-sheet-wrapper {
+  background: #ffffff !important;
+  color: #1f2937 !important;
+  border: none !important;
+}
+.pdf-simple .pdf-sheet *:not(img) {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  background-image: none !important;
+  border-radius: 2px !important;
+}
+/* 装飾要素（グロー・グリッド・枠・透かし数字・筆記体）を非表示 */
+.pdf-simple .pdf-sheet .pointer-events-none,
+.pdf-simple .pdf-sheet [aria-hidden="true"].font-bebas,
+.pdf-simple .pdf-sheet .font-script {
+  display: none !important;
+}
+/* アクセントカラーの塗り・文字色をモノトーンに */
+.pdf-simple .pdf-sheet [class*="bg-[#00BFA5]"],
+.pdf-simple .pdf-sheet [class*="bg-[#C6EF58]"],
+.pdf-simple .pdf-sheet [class*="bg-[#0284C7]"],
+.pdf-simple .pdf-sheet [class*="bg-[#F8F9FA]"],
+.pdf-simple .pdf-sheet [class*="bg-[#07131D]"] {
+  background-color: #f3f4f6 !important;
+  color: #111827 !important;
+  border: 1px solid #e5e7eb !important;
+}
+.pdf-simple .pdf-sheet [class*="text-[#00BFA5]"],
+.pdf-simple .pdf-sheet [class*="text-[#0284C7]"],
+.pdf-simple .pdf-sheet [class*="text-[#C6EF58]"] {
+  color: #374151 !important;
+}
+/* 表紙: ダーク背景を白背景のシンプルなタイトルページに */
+.pdf-simple .pdf-sheet-wrapper:has(.cover-sheet),
+.pdf-simple .pdf-sheet.cover-sheet {
+  background: #ffffff !important;
+  color: #111827 !important;
+  border: none !important;
+}
+.pdf-simple .cover-sheet,
+.pdf-simple .cover-sheet * {
+  color: #111827 !important;
+  background-color: transparent !important;
+  border-color: #d1d5db !important;
+}
+.pdf-simple .cover-sheet > div:last-child {
+  border-left: 1px solid #d1d5db !important;
+}
+
+/* 追加アクセントカラー（青・赤・茶など）もモノトーンに寄せる */
+.pdf-simple .pdf-sheet [class*="bg-[#FF5A5F]"],
+.pdf-simple .pdf-sheet [class*="bg-[#2B6CB0]"],
+.pdf-simple .pdf-sheet [class*="bg-[#0D9488]"],
+.pdf-simple .pdf-sheet [class*="bg-[#8C4830]"],
+.pdf-simple .pdf-sheet [class*="bg-[#2576D2]"],
+.pdf-simple .pdf-sheet [class*="bg-[#002E5C]"],
+.pdf-simple .pdf-sheet [class*="bg-[#438A70]"],
+.pdf-simple .pdf-sheet [class*="bg-[#F0F9FF]"],
+.pdf-simple .pdf-sheet [class*="bg-[#E0F2FE]"],
+.pdf-simple .pdf-sheet [class*="bg-[#F0E6E1]"] {
+  background-color: #f3f4f6 !important;
+  color: #111827 !important;
+  border: 1px solid #e5e7eb !important;
+}
+.pdf-simple .pdf-sheet [class*="text-[#FF5A5F]"],
+.pdf-simple .pdf-sheet [class*="text-[#8C4830]"],
+.pdf-simple .pdf-sheet [class*="text-[#2B6CB0]"],
+.pdf-simple .pdf-sheet [class*="text-[#2576D2]"],
+.pdf-simple .pdf-sheet [class*="text-[#002E5C]"] {
+  color: #374151 !important;
+}
+.pdf-simple .pdf-sheet [class*="border-[#"] {
+  border-color: #d1d5db !important;
+}

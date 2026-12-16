@@ -3,12 +3,13 @@ import { getAssetPath } from '@/lib/utils';
 
 interface CaseStudy01Props {
   onPrintSingle?: () => void;
+  isSimple?: boolean;
 }
 
 // ────────────────────────────────────────────────────────────────────────────
 // Page 04: CASE STUDY 01 (Part 1 - 概要・課題・プロセス・3本柱)
 // ────────────────────────────────────────────────────────────────────────────
-export const CaseStudy01Part1: React.FC<CaseStudy01Props> = ({ onPrintSingle }) => {
+export const CaseStudy01Part1: React.FC<CaseStudy01Props> = ({ onPrintSingle, isSimple = false }) => {
   const challenges = [
     {
       no: '01',
@@ -77,6 +78,139 @@ export const CaseStudy01Part1: React.FC<CaseStudy01Props> = ({ onPrintSingle }) 
       desc: 'レスポンシブパーツを再利用可能なコンポーネントライブラリへ集約。カラー、文字、アイコン、ボタン等のUI規約を統一し、開発チームとの実装連携を円滑化。',
     },
   ];
+
+  if (isSimple) {
+    return (
+      <div className="pdf-sheet a4-landscape bg-white text-neutral-800 px-8 py-5 flex flex-col justify-between border border-neutral-200 rounded-xl box-border overflow-hidden">
+        {/* ── Header ── */}
+        <div>
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-sm font-bold text-neutral-800 tracking-wider">
+              プロジェクト 01 · 2025.08 — 2026.03 (約8ヵ月)
+            </span>
+            {onPrintSingle && (
+              <button
+                onClick={onPrintSingle}
+                data-pdf-hide
+                className="text-xs px-3 py-1 rounded bg-neutral-100 hover:bg-neutral-200 text-neutral-600 transition-colors cursor-pointer"
+              >
+                この案件のみ保存
+              </button>
+            )}
+          </div>
+          <div className="w-10 h-0.5 bg-neutral-900 mb-2.5" />
+
+          <div className="flex items-baseline justify-between gap-4 mb-2.5">
+            <div>
+              <h2 className="text-2xl font-black text-neutral-900 tracking-tight">
+                覆面調査ダッシュボードのレスポンシブ化
+              </h2>
+              <p className="text-[13px] text-neutral-700 mt-0.5">
+                担当: UI/UX設計 · Web/モバイルデザイン · デザインシステム構築 · プロトタイプ検証
+              </p>
+            </div>
+            <div className="text-right shrink-0">
+              <span className="text-xs text-neutral-500 block">体制</span>
+              <span className="text-xs text-neutral-700 font-medium">
+                役員2名、開発リーダー1名、営業1名、プログラマー1名、デザイナー1名(私)
+              </span>
+            </div>
+          </div>
+
+          {/* Overview text */}
+          <div className="bg-neutral-50 rounded-lg px-4 py-2.5 text-[13.5px] text-neutral-800 border border-neutral-100 leading-relaxed">
+            <span className="font-bold text-neutral-900 mr-2">【概要】</span>
+            既存システムの課題分析からレスポンシブUIへの刷新、一元管理を可能にするデザインシステムを構築。
+          </div>
+        </div>
+
+        {/* ── Main Content Grid ── */}
+        <div className="grid grid-cols-12 gap-7 flex-1 my-3 items-stretch">
+          {/* Left Column (5 cols): 課題 & 設計方針 */}
+          <div className="col-span-5 flex flex-col justify-between">
+            {/* 課題 */}
+            <div className="mb-3">
+              <h3 className="text-sm font-bold text-neutral-900 tracking-wider mb-2.5 pb-1 border-b border-neutral-200">
+                直面していた課題
+              </h3>
+              <div className="space-y-3">
+                {challenges.map((item) => (
+                  <div key={item.no} className="flex items-start gap-2.5">
+                    <span className="text-xs font-mono font-bold text-neutral-400 shrink-0 mt-0.5">
+                      {item.no}.
+                    </span>
+                    <div>
+                      <h4 className="text-[13.5px] font-bold text-neutral-900 leading-snug">
+                        {item.title}
+                      </h4>
+                      <p className="text-[12.5px] text-neutral-700 leading-relaxed mt-0.5">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* 設計方針 */}
+            <div className="pt-2.5 border-t border-neutral-200">
+              <h3 className="text-sm font-bold text-neutral-900 tracking-wider mb-2.5 pb-1 border-b border-neutral-200">
+                設計方針 · 3つの原則
+              </h3>
+              <div className="space-y-3">
+                {principles.map((item, idx) => (
+                  <div key={idx} className="flex items-start gap-2.5">
+                    <span className="text-xs font-mono font-bold text-neutral-400 shrink-0 mt-0.5">
+                      P{idx + 1}.
+                    </span>
+                    <div>
+                      <h4 className="text-[13.5px] font-bold text-neutral-900 leading-snug">
+                        {item.title}
+                      </h4>
+                      <p className="text-[12.5px] text-neutral-700 leading-relaxed mt-0.5">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column (7 cols): 制作プロセス */}
+          <div className="col-span-7 bg-neutral-50 rounded-xl p-5 border border-neutral-100 flex flex-col justify-between">
+            <h3 className="text-sm font-bold text-neutral-900 tracking-wider mb-3 pb-1.5 border-b border-neutral-200">
+              制作プロセス（全5工程）
+            </h3>
+
+            <div className="space-y-3.5 flex-1 flex flex-col justify-between">
+              {processes.map((proc) => (
+                <div key={proc.step} className="flex items-start gap-3.5">
+                  <span className="text-xs font-mono font-bold text-neutral-700 bg-neutral-200/80 px-2 py-0.5 rounded shrink-0 mt-0.5">
+                    {proc.step}
+                  </span>
+                  <div>
+                    <h4 className="text-[14px] font-bold text-neutral-900 leading-snug">
+                      {proc.name}
+                    </h4>
+                    <p className="text-[12.5px] text-neutral-700 leading-relaxed mt-0.5">
+                      {proc.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* ── Footer ── */}
+        <div className="border-t border-neutral-200 pt-2.5 flex items-center justify-between text-xs text-neutral-400 font-mono">
+          <span>T.E ポートフォリオ</span>
+          <span>プロジェクト 01 / 04</span>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="pdf-sheet a4-landscape bg-white text-neutral-800 px-7 py-4 flex flex-col justify-between border border-neutral-200 shadow-md rounded-xl box-border overflow-hidden">
@@ -246,12 +380,123 @@ export const CaseStudy01Part1: React.FC<CaseStudy01Props> = ({ onPrintSingle }) 
 // ────────────────────────────────────────────────────────────────────────────
 // Page 05: CASE STUDY 01 (Part 2 - UI大画面展開・実機スマホ3画面・改善成果)
 // ────────────────────────────────────────────────────────────────────────────
-export const CaseStudy01Part2: React.FC<CaseStudy01Props> = () => {
+export const CaseStudy01Part2: React.FC<CaseStudy01Props> = ({ isSimple = false }) => {
   const improvements = [
     'PCとスマホで情報の優先順位を段階開示（プログレッシブ・ディスクロージャー）し、移動中でも重要指標を迷わず即座に把握可能に改善',
     '現場調査員の行動シナリオに即した親指操作UIと大型タップエリアにより、誤操作を防止し現場での確認時間を大幅に短縮',
     '包括的なデザインシステムと共通UIライブラリの整備により、画面追加時のデザイン整合性を担保し開発工数を約40%削減',
   ];
+
+  if (isSimple) {
+    return (
+      <div className="pdf-sheet a4-landscape bg-white text-neutral-800 px-8 py-5 flex flex-col justify-between border border-neutral-200 rounded-xl box-border overflow-hidden">
+        {/* ── Header ── */}
+        <div>
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-sm font-bold text-neutral-800 tracking-wider">
+              プロジェクト 01 · 端末ごとの情報再構成と成果
+            </span>
+            <span className="text-xs text-neutral-500 font-bold bg-neutral-100 px-2.5 py-0.5 rounded">
+              PC & モバイル対応
+            </span>
+          </div>
+          <div className="w-10 h-0.5 bg-neutral-900 mb-2.5" />
+
+          <div className="flex items-baseline justify-between gap-4 mb-2">
+            <div>
+              <h2 className="text-2xl font-black text-neutral-900 tracking-tight">
+                情報の優先順位を端末ごとに再構成
+              </h2>
+              <p className="text-sm text-neutral-600 mt-1">
+                PCの高度な分析性を保ちながら、現場移動中も主要指標を直感的に確認できるUIへ。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* ── Visual Area ── */}
+        <div className="grid grid-cols-12 gap-6 flex-1 my-2 items-stretch">
+          {/* Left: PC (6 cols) */}
+          <div className="col-span-6 flex flex-col justify-between">
+            <span className="text-sm font-bold text-neutral-900 mb-1.5">
+              PC分析ダッシュボード（1440px）
+            </span>
+            <div className="bg-white rounded-xl border border-neutral-200 overflow-hidden flex-1 h-[400px] flex items-center justify-center p-2 shadow-2xs">
+              <img
+                src={getAssetPath('/experiences/projects/project1_1.png')}
+                alt="PC Dashboard"
+                className="w-full h-full object-contain"
+              />
+            </div>
+          </div>
+
+          {/* Right: Mobile (6 cols) */}
+          <div className="col-span-6 flex flex-col justify-between">
+            <span className="text-sm font-bold text-neutral-900 mb-1.5">
+              現場モバイルUI（実機3画面）
+            </span>
+            <div className="flex-1 h-[400px] bg-white rounded-xl border border-neutral-200 p-3 flex items-center justify-around shadow-2xs">
+              <div className="flex flex-col items-center h-full justify-between py-1">
+                <img
+                  src={getAssetPath('/experiences/projects/project1_3.png')}
+                  alt="要改善・ポテンシャル分析"
+                  className="h-[340px] w-auto object-contain drop-shadow-sm"
+                />
+                <span className="text-xs text-neutral-800 font-bold mt-1.5">
+                  1. 課題・強み分析
+                </span>
+              </div>
+
+              <div className="flex flex-col items-center h-full justify-between py-1">
+                <img
+                  src={getAssetPath('/experiences/projects/project1_4.png')}
+                  alt="アンケート集計詳細"
+                  className="h-[340px] w-auto object-contain drop-shadow-sm"
+                />
+                <span className="text-xs text-neutral-800 font-bold mt-1.5">
+                  2. 回答集計グラフ
+                </span>
+              </div>
+
+              <div className="flex flex-col items-center h-full justify-between py-1">
+                <img
+                  src={getAssetPath('/experiences/projects/project1_5.png')}
+                  alt="満足度推移グラフ"
+                  className="h-[340px] w-auto object-contain drop-shadow-sm"
+                />
+                <span className="text-xs text-neutral-800 font-bold mt-1.5">
+                  3. 推移・傾向分析
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ── Bottom: 改善成果 ── */}
+        <div className="grid grid-cols-3 gap-3.5 my-1.5">
+          {improvements.map((item, idx) => (
+            <div
+              key={idx}
+              className="bg-neutral-50 rounded-xl p-3.5 flex items-start gap-2.5 border border-neutral-100"
+            >
+              <span className="text-sm font-bold text-neutral-900 shrink-0 mt-0.5">
+                ✓
+              </span>
+              <p className="text-[13px] text-neutral-800 leading-relaxed font-medium">
+                {item}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* ── Footer ── */}
+        <div className="border-t border-neutral-200 pt-2.5 flex items-center justify-between text-xs text-neutral-400 font-mono">
+          <span>T.E ポートフォリオ</span>
+          <span>プロジェクト 01 / 05</span>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="pdf-sheet a4-landscape bg-white text-neutral-800 px-7 py-4 flex flex-col justify-between border border-neutral-200 shadow-md rounded-xl box-border overflow-hidden">

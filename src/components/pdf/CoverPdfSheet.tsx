@@ -2,17 +2,133 @@ import React from 'react';
 
 interface CoverPdfSheetProps {
   onPrintSingle?: () => void;
+  isSimple?: boolean;
 }
 
-export const CoverPdfSheet: React.FC<CoverPdfSheetProps> = ({ onPrintSingle }) => {
+export const CoverPdfSheet: React.FC<CoverPdfSheetProps> = ({ onPrintSingle, isSimple = false }) => {
   const works = [
-    { num: '01', title: 'RESPONSIVE', desc: 'Covert Inspection' },
-    { num: '02', title: 'B2B SaaS', desc: 'Construction DX' },
-    { num: '03', title: 'DATA UI', desc: 'Apparel Analytics' },
-    { num: '04', title: 'ACCESSIBLE', desc: 'Multi-Tenant System' },
-    { num: '05', title: 'IoT UX', desc: 'Safe Driving App' },
-    { num: '06', title: 'EarthScope (自主制作)', desc: '3D WebGL Learning App' },
+    { num: '01', title: 'RESPONSIVE', jaCategory: 'レスポンシブ', jaTitle: '覆面調査ダッシュボード', desc: 'Covert Inspection' },
+    { num: '02', title: 'B2B SaaS', jaCategory: 'B2B SaaS', jaTitle: '建設業界向けSaaS', desc: 'Construction DX' },
+    { num: '03', title: 'DATA UI', jaCategory: 'データUI', jaTitle: 'アパレルデータ可視化', desc: 'Apparel Analytics' },
+    { num: '04', title: 'ACCESSIBLE', jaCategory: 'アクセシビリティ', jaTitle: '翻訳管理・テナントUI', desc: 'Multi-Tenant System' },
+    { num: '05', title: 'IoT UX', jaCategory: '車載IoT', jaTitle: '車載IoT安全運転アプリ', desc: 'Safe Driving App' },
+    { num: '06', title: '3D WEBGL', jaCategory: '3D WebGL', jaTitle: 'EarthScope (自主制作)', desc: 'Interactive Learning' },
   ];
+
+  if (isSimple) {
+    return (
+      <div className="pdf-sheet cover-sheet a4-landscape relative bg-white text-neutral-800 flex border border-neutral-200 rounded-xl box-border overflow-hidden p-0">
+        {/* ── Left Main Area (67%) ── */}
+        <div className="relative flex-1 h-full p-12 flex flex-col justify-between">
+          {/* Top Header Row */}
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <span className="text-sm font-bold text-neutral-900 tracking-wider">
+                UI/UX デザイナー
+              </span>
+              <span className="text-neutral-300">|</span>
+              <span className="text-sm text-neutral-600">
+                実務実績集 · ポートフォリオ
+              </span>
+            </div>
+            <span className="text-sm font-mono font-medium text-neutral-500">
+              2021 — 2026
+            </span>
+          </div>
+
+          {/* Center Title & Concept */}
+          <div className="my-auto py-8">
+            <h1 className="text-6xl font-black text-neutral-900 tracking-tight leading-none mb-6 font-sans">
+              PORTFOLIO
+            </h1>
+            <p className="text-xl text-neutral-800 font-bold mb-3 leading-snug">
+              複雑な業務課題を整理し、現場で迷わず使える直感的な体験へ。
+            </p>
+            <p className="text-sm text-neutral-600 leading-relaxed mb-6 max-w-xl">
+              ユーザーの行動心理と業務フローを深く理解し、手戻りのない要件整理・情報設計から、エンジニアと協調するデザインシステム構築まで一貫して推進します。
+            </p>
+            {/* Tagline */}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-600 font-medium">
+              <span>B2B SaaS</span>
+              <span>·</span>
+              <span>業務基幹システム</span>
+              <span>·</span>
+              <span>モバイル現場アプリ</span>
+              <span>·</span>
+              <span>デザインシステム</span>
+              <span>·</span>
+              <span>データ可視化</span>
+            </div>
+          </div>
+
+          {/* Bottom Bar */}
+          <div className="flex items-end justify-between border-t border-neutral-200 pt-5">
+            <div>
+              <div className="flex items-baseline gap-3 mb-1.5">
+                <span className="text-3xl font-black tracking-wide text-neutral-900 font-mono">
+                  T.E
+                </span>
+                <span className="text-sm font-medium text-neutral-700">
+                  UI/UX デザイナー（実務歴 約5年）
+                </span>
+              </div>
+              <p className="text-xs text-neutral-500">
+                課題分析 · 要件整理 · 情報設計 (IA) · プロトタイピング · デザインシステム構築
+              </p>
+            </div>
+
+            {onPrintSingle && (
+              <button
+                onClick={onPrintSingle}
+                data-pdf-hide
+                className="text-xs px-3.5 py-2 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-700 transition-all cursor-pointer font-medium"
+              >
+                表紙のみ保存
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* ── Right Index Sidebar (33%) ── */}
+        <div className="w-[33%] h-full flex flex-col justify-between bg-neutral-50 border-l border-neutral-200 p-9">
+          <div>
+            <div className="border-b border-neutral-200 pb-3 mb-5">
+              <span className="text-xs font-mono font-bold text-neutral-400 tracking-wider block mb-1">
+                INDEX
+              </span>
+              <h2 className="text-lg font-bold text-neutral-900">
+                収録プロジェクト
+              </h2>
+            </div>
+
+            <div className="space-y-4">
+              {works.map((w) => (
+                <div key={w.num} className="flex items-baseline gap-3.5">
+                  <span className="text-sm font-mono font-bold text-neutral-400 shrink-0 w-5">
+                    {w.num}
+                  </span>
+                  <div>
+                    <div className="text-[14px] font-bold text-neutral-900 leading-snug">
+                      {w.jaTitle}
+                    </div>
+                    <div className="text-xs text-neutral-500 mt-0.5">
+                      {w.jaCategory}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-neutral-200 text-right">
+            <span className="text-xs text-neutral-400 font-mono">
+              T.E UI/UX DESIGN PORTFOLIO
+            </span>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="pdf-sheet cover-sheet a4-landscape relative bg-[#07131D] text-white flex border border-neutral-800 shadow-2xl rounded-xl box-border overflow-hidden p-0">
@@ -155,22 +271,27 @@ export const CoverPdfSheet: React.FC<CoverPdfSheetProps> = ({ onPrintSingle }) =
         </div>
 
         {/* Works List (01 - 06 Unified Design) */}
-        <div className="flex-1 px-5 py-3 flex flex-col justify-around">
+        <div className="flex-1 px-5 py-2.5 flex flex-col justify-around">
           {works.map((w, idx) => (
             <div
               key={idx}
-              className="border-b border-[#07131D]/15 pb-2.5 last:border-b-0"
+              className="border-b border-[#07131D]/15 pb-2 last:border-b-0"
             >
               <div className="flex items-center gap-2">
-                <span className="text-[10.5px] font-mono font-black text-[#07131D] bg-[#07131D]/12 w-6 h-5 rounded flex items-center justify-center">
+                <span className="text-[10px] font-mono font-black text-[#07131D] bg-[#07131D]/15 w-5 h-4 rounded flex items-center justify-center shrink-0">
                   {w.num}
                 </span>
-                <span className="text-[12px] font-extrabold tracking-wide text-[#07131D] font-sans">
+                <span className="text-[10px] font-mono font-extrabold tracking-wider text-[#07131D]/80 uppercase">
                   {w.title}
                 </span>
               </div>
-              <div className="text-[9.5px] font-mono text-[#07131D]/85 pl-8 mt-0.5 font-semibold">
-                {w.desc}
+              <div className="pl-7 mt-0.5">
+                <div className="text-[11.5px] font-bold text-[#07131D] leading-tight font-sans">
+                  {w.jaTitle}
+                </div>
+                <div className="text-[9px] font-mono text-[#07131D]/70 font-medium">
+                  {w.desc}
+                </div>
               </div>
             </div>
           ))}

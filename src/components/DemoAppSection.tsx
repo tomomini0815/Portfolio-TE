@@ -38,21 +38,21 @@ const DemoAppSection = () => {
             transition={{ duration: 0.7, ease: "easeOut" }}
           >
             {/* Top Badge (Text Only) */}
-            <div className="text-yellow-400 text-xs font-bold uppercase tracking-[0.3em] mb-2">
+            <div className="text-amber-600 text-xs font-bold uppercase tracking-[0.3em] mb-2">
               DEMO APP / 簡易デモアプリ
             </div>
             
             {/* Title */}
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-foreground drop-shadow-sm leading-[1.15] md:leading-tight mb-4">
               実際に触れる<br/>
-              <span className="bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-500 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 bg-clip-text text-transparent">
                 プロトタイプ体験
               </span>
             </h2>
             
             {/* Description Area */}
             <div className="w-full max-w-xl flex flex-col gap-4">
-              <p className="text-foreground/80 dark:text-slate-200 text-sm sm:text-base md:text-lg leading-relaxed font-bold tracking-wide">
+              <p className="text-foreground/80 text-sm sm:text-base md:text-lg leading-relaxed font-bold tracking-wide">
                 「住まう」と「泊まる」が融合した、和風でモダンな宿泊予約アプリ『ZenLiving』のプロトタイプです。
               </p>
             </div>
@@ -60,11 +60,11 @@ const DemoAppSection = () => {
             {/* Badges */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 mt-6">
               <div className="flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 hover:bg-emerald-500/20 transition-colors shadow-sm">
-                <Code className="w-4 h-4 text-emerald-500" />
+                <Code className="w-4 h-4 text-emerald-600" />
                 <span className="font-bold text-sm text-foreground/90">Flutter App</span>
               </div>
               <div className="flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 hover:bg-emerald-500/20 transition-colors shadow-sm">
-                <Smartphone className="w-4 h-4 text-emerald-500" />
+                <Smartphone className="w-4 h-4 text-emerald-600" />
                 <span className="font-semibold text-sm text-foreground/80">Touch Enabled</span>
               </div>
             </div>
@@ -74,25 +74,25 @@ const DemoAppSection = () => {
               {/* Premium Diffused Glow */}
               <div className="absolute -inset-1 bg-gradient-to-r from-emerald-500/15 via-teal-400/15 to-emerald-500/15 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
               
-              <div className="relative bg-neutral-950/40 dark:bg-black/40 backdrop-blur-xl border border-white/10 border-t-white/20 rounded-2xl p-2 sm:p-3 shadow-[0_20px_50px_rgba(0,0,0,0.3)] transition-all duration-500 group-hover:border-emerald-500/40 group-hover:shadow-emerald-500/10">
-                <div className="flex items-center gap-2 mb-2">
-                  <div className="flex-shrink-0 flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-yellow-400/20 to-yellow-400/5 text-yellow-400 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
+              <div className="relative bg-white/95 backdrop-blur-xl border border-emerald-200/80 rounded-2xl p-3 sm:p-4 shadow-[0_16px_40px_rgba(15,23,42,0.06)] transition-all duration-500 group-hover:border-emerald-500/40 group-hover:shadow-emerald-500/10">
+                <div className="flex items-center gap-3 mb-2">
+                  <div className="flex-shrink-0 flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-amber-500/15 to-amber-500/5 text-amber-600 border border-amber-500/20">
                     <Smartphone className="w-5 h-5 sm:w-6 sm:h-6 animate-bounce" />
                   </div>
                   <div className="flex-1">
-                    <p className="text-white dark:text-slate-100 font-bold text-[13px] sm:text-[15px] md:text-lg tracking-tight leading-snug">
-                      スマホの画面内で<span className="text-yellow-400 text-sm sm:text-base md:text-xl ml-1">スクロール・タップ</span>して操作できます
+                    <p className="text-foreground font-bold text-[13px] sm:text-[15px] md:text-lg tracking-tight leading-snug">
+                      スマホの画面内で<span className="text-amber-600 text-sm sm:text-base md:text-xl ml-1">スクロール・タップ</span>して操作できます
                     </p>
                   </div>
                 </div>
                 
                 {/* Visual Separator */}
-                <div className="w-full h-px bg-gradient-to-r from-transparent via-white/5 to-transparent mb-2" />
+                <div className="w-full h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent mb-2" />
                 
                 {/* Note Content Integrated */}
                 <div className="flex items-start gap-2 px-1">
-                  <div className="flex-shrink-0 mt-0.5 flex items-center justify-center w-4 h-4 rounded-full border border-yellow-400/50 text-yellow-400 text-[10px] font-bold">!</div>
-                  <p className="text-[11px] sm:text-[13px] text-yellow-400/90 leading-relaxed font-bold">
+                  <div className="flex-shrink-0 mt-0.5 flex items-center justify-center w-4 h-4 rounded-full border border-amber-600/50 text-amber-600 text-[10px] font-bold">!</div>
+                  <p className="text-[11px] sm:text-[13px] text-amber-700 leading-relaxed font-bold">
                     一部の主要機能のみ動作する簡易デモ版です。全体の雰囲気や操作感をご体験ください。
                   </p>
                 </div>

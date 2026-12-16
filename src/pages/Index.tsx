@@ -8,6 +8,8 @@ import ExperienceSection from "@/components/ExperienceSection";
 import AboutSection from "@/components/AboutSection";
 import Footer from "@/components/Footer";
 import DemoAppSection from "@/components/DemoAppSection";
+import VisualArchiveSection from "@/components/VisualArchiveSection";
+import { LoadWipe } from "@/components/animations/LoadWipe";
 
 const Index = () => {
   const [projects, setProjects] = useState<Project[]>([]);
@@ -20,13 +22,15 @@ const Index = () => {
 
   return (
     <div id="portfolio-content" className="min-h-screen bg-background">
+      <LoadWipe />
       <Navbar />
       <HeroSection />
+      <AboutSection />
       <HCDSection />
       <ExperienceSection experiences={experiences} />
       <ProjectsSection projects={projects} />
       <DemoAppSection />
-      <AboutSection />
+      <VisualArchiveSection />
       <Footer />
     </div>
   );

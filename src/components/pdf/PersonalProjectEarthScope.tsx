@@ -5,8 +5,13 @@ import { getAssetPath } from '@/lib/utils';
 // PERSONAL PROJECT: EarthScope（地球まるごと大探検）
 // ────────────────────────────────────────────────────────────────────────────
 
-// Page 15: Part 1 - 概要・課題・改善・3D地球儀＆国別詳細UI特大展開
-export const PersonalProjectPart1: React.FC<{ onPrintSingle?: () => void }> = ({ onPrintSingle }) => {
+export interface PersonalProjectProps {
+  onPrintSingle?: () => void;
+  isSimple?: boolean;
+}
+
+// Page 18: Part 1 - 概要・課題・改善・3D地球儀＆国別詳細UI特大展開
+export const PersonalProjectPart1: React.FC<PersonalProjectProps> = ({ onPrintSingle, isSimple = false }) => {
   const challenges = [
     '教科書や静的な白地図では国同士の空間的距離や地理的文脈、多角的なデータ（人口・GDP・歴史）の相互連関を直感的に把握しにくかった',
     '全世界198ヵ国の膨大かつ多軸な情報（基本・歴史・文化・人口・経済・軍事・地理・受験頻出）を、認知負荷を抑えて段階的に提示する情報設計の難しさ',
@@ -51,6 +56,125 @@ export const PersonalProjectPart1: React.FC<{ onPrintSingle?: () => void }> = ({
       tag: 'AI-ASSISTED DEV',
     },
   ];
+
+  if (isSimple) {
+    return (
+      <div className="pdf-sheet a4-landscape bg-white text-neutral-800 px-8 py-4 flex flex-col justify-between border border-neutral-200 rounded-xl box-border overflow-hidden">
+        {/* ── Header ── */}
+        <div>
+          <div className="flex items-center justify-between mb-1">
+            <span className="text-[13px] font-bold text-neutral-600 tracking-wider">
+              自主制作プロジェクト ｜ 2026年
+            </span>
+            {onPrintSingle && (
+              <button
+                onClick={onPrintSingle}
+                data-pdf-hide
+                className="text-xs px-2.5 py-1 rounded bg-neutral-100 hover:bg-neutral-200 text-neutral-600 transition-colors cursor-pointer"
+              >
+                この案件のみ保存
+              </button>
+            )}
+          </div>
+          <div className="w-8 h-0.5 bg-neutral-900 mb-2" />
+
+          <div className="flex items-baseline justify-between gap-4 mb-2">
+            <div>
+              <h2 className="text-2xl font-black text-neutral-900 tracking-tight">
+                EarthScope（地球まるごと大探検）
+              </h2>
+              <p className="text-[13px] text-neutral-600 mt-0.5">
+                担当：企画立案、UI/UX設計、デザインシステム、データ可視化、フロントエンド実装（AI協働 / React / WebGL）
+              </p>
+            </div>
+            <div className="text-right shrink-0">
+              <span className="text-[12.5px] text-neutral-600">体制：1名（個人開発）</span>
+            </div>
+          </div>
+
+          <p className="text-[13px] text-neutral-700 bg-neutral-50 p-2 rounded border border-neutral-200 leading-relaxed">
+            <span className="font-bold text-neutral-900">コンセプト：</span>
+            全世界198ヵ国の地理・歴史・文化・統計データを、3D世界地図とクイズで楽しく体感・定着させる知育プラットフォーム。
+          </p>
+        </div>
+
+        {/* ── Middle Grid ── */}
+        <div className="grid grid-cols-12 gap-5 flex-1 my-1.5 items-stretch">
+          {/* Left Column: 課題 & 改善 */}
+          <div className="col-span-5 flex flex-col justify-between space-y-2">
+            <div>
+              <h3 className="text-[13.5px] font-black text-neutral-900 mb-2 pb-1 border-b border-neutral-200">
+                直面していた課題
+              </h3>
+              <ul className="space-y-2 text-[12.5px] text-neutral-700 leading-relaxed">
+                {challenges.map((c, i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <span className="font-bold text-neutral-500 shrink-0 mt-0.5">{i + 1}.</span>
+                    <span>{c}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-[13.5px] font-black text-neutral-900 mb-2 pb-1 border-b border-neutral-200">
+                改善・工夫したポイント
+              </h3>
+              <ul className="space-y-2 text-[12.5px] text-neutral-800 leading-relaxed font-medium">
+                {improvements.map((imp, i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <span className="font-bold text-neutral-900 shrink-0 mt-0.5">✓</span>
+                    <span>{imp}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Right Column: 3D地球儀メイン画面 */}
+          <div className="col-span-7 bg-white border border-neutral-200 rounded-lg p-3 flex flex-col justify-between shadow-2xs">
+            <span className="text-[13.5px] text-neutral-900 font-bold mb-1">
+              3Dインタラクティブ地球儀 ＆ 国別学習ダッシュボード
+            </span>
+
+            <div className="h-[235px] rounded overflow-hidden bg-neutral-50 border border-neutral-200 flex items-center justify-center p-1.5">
+              <img
+                src={getAssetPath('/experiences/earth-scope/01_globe_dashboard.png')}
+                alt="EarthScope 3D地球儀とダッシュボード"
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <p className="text-[12px] text-neutral-700 font-medium mt-1.5 leading-relaxed">
+              直感的に回転・ズームできる3D地球儀、大陸別フィルター、学習進捗ゲージ、注目国基本データが一体となった探索UI。
+            </p>
+          </div>
+        </div>
+
+        {/* ── Bottom Section: 制作プロセス ── */}
+        <div className="bg-neutral-50 border border-neutral-200 rounded-lg p-3 my-1">
+          <h3 className="text-[13px] font-bold text-neutral-900 tracking-wider mb-1.5">制作プロセス（全5工程）</h3>
+          <div className="grid grid-cols-5 gap-3">
+            {processes.map((proc, idx) => (
+              <div key={idx} className="text-xs">
+                <div className="font-bold text-neutral-900 text-[12.5px] mb-0.5">
+                  {proc.step}. {proc.name}
+                </div>
+                <p className="text-neutral-600 text-[11.5px] leading-relaxed">
+                  {proc.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* ── Footer ── */}
+        <div className="border-t border-neutral-200 pt-2 flex items-center justify-between text-xs text-neutral-400">
+          <span>T.E ポートフォリオ</span>
+          <span>自主制作プロジェクト / 18</span>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="pdf-sheet a4-landscape bg-white text-neutral-800 px-7 py-4 flex flex-col justify-between border border-neutral-200 shadow-md rounded-xl box-border overflow-hidden">
@@ -217,14 +341,143 @@ export const PersonalProjectPart1: React.FC<{ onPrintSingle?: () => void }> = ({
       {/* ── Footer ── */}
       <div className="border-t border-neutral-200 pt-2.5 flex items-center justify-between text-[10px] font-mono text-neutral-400">
         <span>T.E · UI/UX PORTFOLIO</span>
-        <span>SELECTED WORKS / 15</span>
+        <span>SELECTED WORKS / 18</span>
       </div>
     </div>
   );
 };
 
-// Page 16: Part 2 - 多彩な学習体験＆ゲーミフィケーション（クイズ・統計比較・マイページ・スマホ対応）
-export const PersonalProjectPart2: React.FC<{ onPrintSingle?: () => void }> = ({ onPrintSingle }) => {
+// Page 19: Part 2 - 多彩な学習体験＆ゲーミフィケーション（クイズ・統計比較・マイページ・スマホ対応）
+export const PersonalProjectPart2: React.FC<PersonalProjectProps> = ({ onPrintSingle, isSimple = false }) => {
+  if (isSimple) {
+    return (
+      <div className="pdf-sheet a4-landscape bg-white text-neutral-800 px-8 py-4 flex flex-col justify-between border border-neutral-200 rounded-xl box-border overflow-hidden">
+        {/* ── Header ── */}
+        <div>
+          <div className="flex items-center justify-between mb-1">
+            <span className="text-[13px] font-bold text-neutral-600 tracking-wider">
+              自主制作プロジェクト ｜ 多彩な学習体験・ゲーミフィケーション
+            </span>
+            {onPrintSingle && (
+              <button
+                onClick={onPrintSingle}
+                data-pdf-hide
+                className="text-xs px-2.5 py-1 rounded bg-neutral-100 hover:bg-neutral-200 text-neutral-600 transition-colors cursor-pointer"
+              >
+                この案件のみ保存
+              </button>
+            )}
+          </div>
+          <div className="w-8 h-0.5 bg-neutral-900 mb-2" />
+
+          <div className="mb-1.5">
+            <h2 className="text-2xl font-black text-neutral-900 tracking-tight mb-0.5">
+              多彩な学習アプローチとゲーミフィケーション設計
+            </h2>
+            <p className="text-[13px] text-neutral-600">
+              3D地球儀の探検に加え、比較分析・4択クイズ・学習記録で知識の定着を促す総合知育体験。
+            </p>
+          </div>
+        </div>
+
+        {/* ── Main Visual Grid: 4画面展開 ── */}
+        <div className="grid grid-cols-12 gap-3 flex-1 my-1.5">
+          {/* Top-Left: クイズ */}
+          <div className="col-span-6 bg-white border border-neutral-200 rounded-lg p-2.5 flex flex-col justify-between shadow-2xs">
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-[13px] text-neutral-900 font-bold">1. 世界地理・歴史マスタークイズ</span>
+              <span className="text-[11px] text-neutral-500 font-medium">出題対象・学年別難易度選択</span>
+            </div>
+            <div className="h-[185px] max-h-[185px] rounded overflow-hidden bg-neutral-50 border border-neutral-200 flex items-center justify-center p-1.5">
+              <img
+                src={getAssetPath('/experiences/earth-scope/04_quiz_view.png')}
+                alt="世界地理・歴史マスタークイズ"
+                style={{ maxHeight: '175px', maxWidth: '100%', objectFit: 'contain' }}
+                className="max-h-full max-w-full object-contain"
+              />
+            </div>
+            <p className="text-[12px] text-neutral-700 font-medium mt-1 leading-relaxed">
+              国旗あて・首都あて・年表並べ替え・入試頻出など、目的別の演習でインプット知識を即座に定着。
+            </p>
+          </div>
+
+          {/* Top-Right: 統計比較 */}
+          <div className="col-span-6 bg-white border border-neutral-200 rounded-lg p-2.5 flex flex-col justify-between shadow-2xs">
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-[13px] text-neutral-900 font-bold">2. 国データ統計比較ダッシュボード</span>
+              <span className="text-[11px] text-neutral-500 font-medium">最大10ヵ国・棒グラフ・ソート表</span>
+            </div>
+            <div className="h-[185px] max-h-[185px] rounded overflow-hidden bg-neutral-50 border border-neutral-200 flex items-center justify-center p-1.5">
+              <img
+                src={getAssetPath('/experiences/earth-scope/05_compare_view.png')}
+                alt="国データ統計比較"
+                style={{ maxHeight: '175px', maxWidth: '100%', objectFit: 'contain' }}
+                className="max-h-full max-w-full object-contain"
+              />
+            </div>
+            <p className="text-[12px] text-neutral-700 font-medium mt-1 leading-relaxed">
+              人口・名目GDP・面積・軍事費などを直感的棒グラフと昇順・降順ソート可能な詳細テーブルで比較。
+            </p>
+          </div>
+
+          {/* Bottom-Left: マイページ */}
+          <div className="col-span-6 bg-white border border-neutral-200 rounded-lg p-2.5 flex flex-col justify-between shadow-2xs">
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-[13px] text-neutral-900 font-bold">3. マイページ ＆ 学習進捗リワード</span>
+              <span className="text-[11px] text-neutral-500 font-medium">称号・7日間リズム・制覇率</span>
+            </div>
+            <div className="h-[185px] max-h-[185px] rounded overflow-hidden bg-neutral-50 border border-neutral-200 flex items-center justify-center p-1.5">
+              <img
+                src={getAssetPath('/experiences/earth-scope/07_mypage_view.png')}
+                alt="マイページと学習記録"
+                style={{ maxHeight: '175px', maxWidth: '100%', objectFit: 'contain' }}
+                className="max-h-full max-w-full object-contain"
+              />
+            </div>
+            <p className="text-[12px] text-neutral-700 font-medium mt-1 leading-relaxed">
+              「見習いトラベラー」から始まる称号ランクアップや学習ストリークにより、継続的な探検意欲を刺激。
+            </p>
+          </div>
+
+          {/* Bottom-Right: スマホ最適化 */}
+          <div className="col-span-6 bg-white border border-neutral-200 rounded-lg p-2.5 flex flex-col justify-between shadow-2xs">
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-[13px] text-neutral-900 font-bold">4. スマートフォン最適化 ＆ 平面地図</span>
+              <span className="text-[11px] text-neutral-500 font-medium">ボトムナビ・片手操作・ピンチ操作</span>
+            </div>
+            <div className="grid grid-cols-2 gap-2 h-[185px] max-h-[185px]">
+              <div className="h-[185px] max-h-[185px] rounded overflow-hidden bg-neutral-50 border border-neutral-200 flex items-center justify-center p-1">
+                <img
+                  src={getAssetPath('/experiences/earth-scope/06_mobile_view.png')}
+                  alt="スマートフォン最適化UI"
+                  style={{ maxHeight: '175px', maxWidth: '100%', objectFit: 'contain' }}
+                  className="max-h-full max-w-full object-contain"
+                />
+              </div>
+              <div className="h-[185px] max-h-[185px] rounded overflow-hidden bg-neutral-50 border border-neutral-200 flex items-center justify-center p-1">
+                <img
+                  src={getAssetPath('/experiences/earth-scope/02_flat_map.png')}
+                  alt="平面地図ビュー"
+                  style={{ maxHeight: '175px', maxWidth: '100%', objectFit: 'contain' }}
+                  className="max-h-full max-w-full object-contain"
+                />
+              </div>
+            </div>
+            <p className="text-[12px] text-neutral-700 font-medium mt-1 leading-relaxed">
+              通学時間などのスキマ学習に配慮したモバイル親指操作UIと、世界全体を俯瞰できる平面地図ビュー。
+            </p>
+          </div>
+        </div>
+
+        {/* ── Footer ── */}
+        <div className="border-t border-neutral-200 pt-2 flex items-center justify-between text-xs text-neutral-400">
+          <span>T.E ポートフォリオ</span>
+          <span>自主制作プロジェクト / 19</span>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="pdf-sheet a4-landscape bg-white text-neutral-800 px-7 py-4 flex flex-col justify-between border border-neutral-200 shadow-md rounded-xl box-border overflow-hidden">
       {/* ── Header ── */}
@@ -383,7 +636,7 @@ export const PersonalProjectPart2: React.FC<{ onPrintSingle?: () => void }> = ({
       {/* ── Footer ── */}
       <div className="border-t border-neutral-200 pt-2.5 flex items-center justify-between text-[10px] font-mono text-neutral-400">
         <span>T.E · UI/UX PORTFOLIO</span>
-        <span>SELECTED WORKS / 16</span>
+        <span>SELECTED WORKS / 19</span>
       </div>
     </div>
   );

@@ -1,244 +1,327 @@
-import { motion, useInView, useMotionTemplate, useMotionValue } from "framer-motion";
-import { useRef, useEffect } from "react";
-import { TextReveal } from "./animations/TextReveal";
-import { Magnetic } from "./animations/MagneticButton";
-import { AnimatedBackground } from "./animations/AnimatedBackground";
-import { GrainOverlay } from "./animations/GrainOverlay";
+import { motion, AnimatePresence, useMotionValue, useSpring } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { getAssetPath } from "@/lib/utils";
+import { DrawUnderline } from "./animations/DrawUnderline";
+
+const HERO_VIDEO_URL =
+  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261110_231342_88260d66-aa30-4612-9157-d7f1b5a66d8c.mp4";
+const HERO_POSTER_URL =
+  "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261110_224241_f6feccd5-1c45-4d22-b369-f927916f9973.png&w=2048&q=85";
+
+const SHOWCASE_CARDS = [
+  { src: "/thumbnails/lifebridge_mockup.jpg", label: "LifeBridge" },
+  { src: "/thumbnails/ainance_mockup.png", label: "Ainance" },
+  { src: "/thumbnails/lifebridge/01-lp.jpg", label: "LifeBridge LP" },
+  { src: "/thumbnails/ainance/pc-01-dashboard.png", label: "Ainance UI" },
+  { src: "/thumbnails/stock-scout-hub/01-market.jpg", label: "株Navi" },
+  { src: "/experiences/earth-scope/01_globe_dashboard.png", label: "EarthScope" },
+];
+
+const SPECIALTIES = [
+  "UI/UX DESIGN",
+  "B2B SAAS",
+  "MOBILE APP",
+  "DESIGN SYSTEM",
+  "PROTOTYPING",
+  "HUMAN-CENTERED DESIGN",
+];
 
 const HeroSection = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const sectionRef = useRef<HTMLElement>(null);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [cardVisible, setCardVisible] = useState(false);
+  const [cardIdx, setCardIdx] = useState(0);
+  const [mobileCardIdx, setMobileCardIdx] = useState(0);
 
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
+  // Cursor-following card spring physics (desktop)
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const rawRot = useMotionValue(0);
+  const cardX = useSpring(rawX, { stiffness: 90, damping: 20, mass: 0.8 });
+  const cardY = useSpring(rawY, { stiffness: 90, damping: 20, mass: 0.8 });
+  const cardRot = useSpring(rawRot, { stiffness: 120, damping: 18 });
+
+  const lastPosRef = useRef<{ x: number; y: number } | null>(null);
+  const travelRef = useRef(0);
+  const settleTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      const { clientX, clientY } = e;
-      mouseX.set(clientX);
-      mouseY.set(clientY);
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, [mouseX, mouseY]);
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
-  // Letter-by-letter reveal animation
-  const title = "Design that moves people.";
-  const titleWords = title.split(" ");
+  // Gentle auto-cycle for the mobile/tablet studio preview card
+  useEffect(() => {
+    if (reducedMotion) return;
+    const timer = window.setInterval(() => {
+      setMobileCardIdx((prev) => (prev + 1) % 2);
+    }, 3600);
+    return () => window.clearInterval(timer);
+  }, [reducedMotion]);
 
-  // Marquee phrases
-  const marqueeText = [
-    "User-Centered Design",
-    "Pixel Perfect",
-    "Seamless Experience",
-    "Innovative Solutions",
-    "Creative Excellence",
-  ];
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (window.innerWidth < 992) return;
+    const target = e.target as HTMLElement;
+    if (target.closest("a, button")) {
+      setCardVisible(false);
+      return;
+    }
+
+    const rect = sectionRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const relX = e.clientX - rect.left - rect.width / 2;
+    const relY = e.clientY - rect.top - rect.height / 2;
+
+    if (!lastPosRef.current) {
+      rawX.jump(relX);
+      rawY.jump(relY);
+      lastPosRef.current = { x: relX, y: relY };
+      setCardVisible(true);
+      return;
+    }
+
+    const dx = (relX - lastPosRef.current.x) / 2;
+    const dy = (relY - lastPosRef.current.y) / 2;
+    lastPosRef.current = { x: relX, y: relY };
+
+    rawX.set(relX);
+    rawY.set(relY);
+    rawRot.set(Math.max(-12, Math.min(12, dx * 0.45)));
+    setCardVisible(true);
+
+    travelRef.current += Math.abs(dx) + Math.abs(dy);
+    if (travelRef.current > 260) {
+      travelRef.current = 0;
+      setCardIdx((prev) => (prev + 1) % SHOWCASE_CARDS.length);
+    }
+
+    if (settleTimerRef.current) window.clearTimeout(settleTimerRef.current);
+    settleTimerRef.current = window.setTimeout(() => {
+      rawRot.set(0);
+    }, 90);
+  };
+
+  const handleMouseLeave = () => {
+    setCardVisible(false);
+    lastPosRef.current = null;
+    rawRot.set(0);
+  };
+
+  const activeDesktopCard = SHOWCASE_CARDS[cardIdx];
+  const activeMobileCard = SHOWCASE_CARDS[mobileCardIdx];
 
   return (
-    <section 
-      ref={ref} 
-      className="relative min-h-screen flex items-center overflow-hidden bg-background"
+    <section
+      ref={sectionRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[#faf3e4]"
     >
-          {/* Interactive Mouse Glow (Pro Max Layer) */}
+      {/* Full-bleed Looping Video Background (swaying olive branch & terracotta wall) */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        {reducedMotion ? (
+          <img
+            src={HERO_POSTER_URL}
+            alt=""
+            className="w-full h-full object-cover object-[8%_50%] md:object-center"
+          />
+        ) : (
+          <video
+            src={HERO_VIDEO_URL}
+            poster={HERO_POSTER_URL}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            className="w-full h-full object-cover object-[8%_50%] md:object-center"
+          />
+        )}
+        {/* Soft warm center readability glow (keeps olive leaves & terracotta wall vibrant) */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 68% 58% at 50% 50%, rgba(250,243,228,0.68) 0%, rgba(250,243,228,0.28) 55%, rgba(250,243,228,0.08) 100%)",
+          }}
+        />
+      </div>
+
+      {/* Desktop Trailing Cursor Portfolio Card (exact 16:10 uncropped preview behind headline) */}
       <motion.div
-        className="pointer-events-none absolute inset-0 z-0 opacity-30 lg:opacity-60"
         style={{
-          background: useMotionTemplate`radial-gradient(600px circle at ${mouseX}px ${mouseY}px, hsl(var(--primary) / 0.15), transparent 80%)`,
+          x: cardX,
+          y: cardY,
+          rotate: cardRot,
+          translate: "-50% -50%",
         }}
-      />
-
-      {/* Ambient Orbs (Slow background motion) */}
-      <motion.div 
-        animate={{ 
-          x: [0, 50, 0],
-          y: [0, 30, 0],
-          scale: [1, 1.1, 1]
+        animate={{
+          opacity: cardVisible ? 1 : 0,
+          scale: cardVisible ? 1 : 0.9,
         }}
-        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-        className="absolute top-[10%] left-[10%] w-[40vw] h-[40vw] bg-primary/5 blur-[120px] rounded-full pointer-events-none z-0"
-      />
-      <motion.div 
-        animate={{ 
-          x: [0, -40, 0],
-          y: [0, 60, 0],
-          scale: [1, 1.2, 1]
-        }}
-        transition={{ duration: 25, repeat: Infinity, ease: "linear", delay: 2 }}
-        className="absolute bottom-[10%] right-[10%] w-[35vw] h-[35vw] bg-primary/5 blur-[100px] rounded-full pointer-events-none z-0"
-      />
-
-      {/* Background */}
-      <div className="absolute inset-0 z-0">
-        <AnimatedBackground />
-      </div>
-
-      <div className="container relative z-10 pt-12 md:pt-48 pb-32 md:pb-20 lg:py-0 min-h-screen flex items-center">
-        <div className="relative w-full">
-          {/* Main Visual: Dashboard (Absolute Background Layer) */}
-          <div className="absolute right-[-20%] lg:right-[-10%] top-1/2 -translate-y-1/2 w-[120%] lg:w-[60%] h-[100%] lg:h-[120%] pointer-events-none z-0">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full h-full"
-            >
-              <motion.div
-                animate={{ 
-                  y: [0, -30, 0],
-                  rotateZ: [0, 2, 0],
-                }}
-                transition={{ 
-                  duration: 10, 
-                  repeat: Infinity, 
-                  ease: "easeInOut" 
-                }}
-                className="w-full h-full relative"
-              >
-                {/* Large Radial Glow */}
-                <div className="absolute inset-0 bg-primary/10 blur-[150px] rounded-full" />
-                
-                <div 
-                  className="w-full h-full overflow-hidden"
-                  style={{
-                    maskImage: 'radial-gradient(circle at 40% 50%, black, transparent 85%)',
-                    WebkitMaskImage: 'radial-gradient(circle at 40% 50%, black, transparent 85%)',
-                  }}
-                >
-                  <img 
-                    src={getAssetPath("/hero-dashboard.png")} 
-                    alt="" 
-                    className="w-full h-full object-contain opacity-25 lg:opacity-80"
-                  />
-                </div>
-
-                {/* Floating HUD Elements (Elite Detail) */}
-                <motion.div
-                  animate={{ y: [0, -20, 0], rotate: [0, 5, 0] }}
-                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute top-[15%] right-[15%] w-32 h-12 bg-white/5 backdrop-blur-2xl border border-white/10 rounded-xl p-3 shadow-2xl hidden xl:flex items-center gap-3"
-                >
-                  <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                  <div className="flex-1 space-y-1.5">
-                    <div className="w-full h-1 bg-white/10 rounded-full" />
-                    <div className="w-[60%] h-1 bg-primary/40 rounded-full" />
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  animate={{ y: [0, 30, 0], x: [0, 15, 0] }}
-                  transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                  className="absolute bottom-[20%] left-[5%] w-44 h-28 bg-white/5 backdrop-blur-2xl border border-white/10 rounded-2xl p-4 shadow-2xl hidden xl:block"
-                >
-                  <div className="flex justify-between items-start mb-3">
-                    <div className="text-[9px] text-primary/70 font-display tracking-[0.2em] uppercase">System Insights</div>
-                    <motion.div 
-                       animate={{ opacity: [1, 0.5, 1] }} 
-                       transition={{ duration: 2, repeat: Infinity }}
-                       className="text-[8px] font-mono text-primary/50"
-                    >
-                      LIVE_FEED
-                    </motion.div>
-                  </div>
-                  <div className="flex gap-1.5 items-end h-10 mb-2">
-                    {[30, 60, 40, 80, 50, 70, 45].map((h, i) => (
-                      <motion.div 
-                        key={i} 
-                        animate={{ height: [`${h}%`, `${Math.min(100, h + 20)}%`, `${h}%`] }}
-                        transition={{ duration: 2 + i * 0.2, repeat: Infinity, ease: "easeInOut" }}
-                        className="flex-1 bg-gradient-to-t from-primary/10 to-primary/40 rounded-sm" 
-                        style={{ height: `${h}%` }} 
-                      />
-                    ))}
-                  </div>
-                  <div className="flex justify-between items-center text-[8px] font-mono text-muted-foreground/50">
-                    <span>OPS: 2.4k/s</span>
-                    <span>LAT: 12ms</span>
-                  </div>
-                </motion.div>
-              </motion.div>
-            </motion.div>
-          </div>
-
-          <div className="max-w-5xl relative z-20">
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="text-yellow-400 font-display text-sm md:text-base font-bold tracking-[0.4em] uppercase mt-8 lg:mt-16 mb-4 lg:mb-8"
-            >
-              UI/UX Designer
-            </motion.p>
-  
-            <TextReveal 
-              className="font-display text-6xl md:text-8xl lg:text-9xl xl:text-[10rem] font-bold leading-[0.95] tracking-tight mb-10 lg:mb-12" 
-              delay={0.2} 
-              wordMode={false}
-              highlightWord="moves"
-            >
-              {title}
-            </TextReveal>
-  
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.8 }}
-              className="text-muted-foreground/80 text-lg md:text-xl max-w-xl leading-relaxed font-body backdrop-blur-sm mb-12 lg:mb-16"
-            >
-              使いやすさと分かりやすさを大切に、<br />
-              より良いプロダクトをデザインします。
-            </motion.p>
-  
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 1.1 }}
-              className="flex flex-row gap-3 sm:gap-6 lg:gap-8"
-            >
-              <Magnetic strength={30}>
-                <a
-                  href="#experience"
-                  className="group relative inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-5 py-3 md:px-10 md:py-4 rounded-full font-display font-medium text-[11px] md:text-sm tracking-widest overflow-hidden shadow-xl shadow-primary/20"
-                >
-                  <span className="relative z-10">VIEW EXPERIENCE</span>
-                  <motion.div
-                    className="absolute inset-0 bg-white/20 translate-y-[100%] rounded-[50%]"
-                    whileHover={{ translateY: 0 }}
-                    transition={{ duration: 0.3 }}
-                  />
-                </a>
-              </Magnetic>
-              <Magnetic strength={30}>
-                <a
-                  href="#about"
-                  className="group relative inline-flex items-center justify-center gap-2 border border-white/10 bg-white/5 backdrop-blur-md text-foreground px-5 py-3 md:px-10 md:py-4 rounded-full font-display font-medium text-[11px] md:text-sm tracking-widest overflow-hidden hover:bg-white/10 transition-colors"
-                >
-                  <span className="relative z-10">ABOUT ME</span>
-                </a>
-              </Magnetic>
-            </motion.div>
-          </div>
-        </div>
-      </div>
-
-      {/* Scroll indicator - Refined */}
-      <motion.div
-        data-pdf-hide
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        transition={{ duration: 0.25, ease: "easeOut" }}
+        className="hidden lg:block absolute left-1/2 top-1/2 z-[1] w-[264px] rounded-xl overflow-hidden shadow-[0_24px_50px_-12px_rgba(20,17,16,0.28)] border-[5px] border-[#faf3e4] bg-white pointer-events-none"
       >
-        <span className="text-[9px] font-display font-bold tracking-[0.3em] uppercase text-primary/50 mb-1">Scroll</span>
-        <div className="w-px h-12 bg-gradient-to-b from-primary to-transparent relative overflow-hidden">
-          <motion.div 
-            animate={{ y: [-48, 48] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-            className="absolute top-0 left-0 w-full h-1/2 bg-white/20"
+        <div className="aspect-[16/10] w-full bg-white overflow-hidden">
+          <img
+            src={getAssetPath(activeDesktopCard.src)}
+            alt={activeDesktopCard.label}
+            className={`w-full h-full ${
+              activeDesktopCard.src.includes("ainance_mockup")
+                ? "object-contain p-1.5"
+                : "object-cover object-center"
+            }`}
           />
         </div>
       </motion.div>
+
+      {/* Top Spacer for Fixed Navbar */}
+      <div className="h-20 shrink-0" />
+
+      {/* Centered Editorial Content */}
+      <div className="relative z-10 container flex-1 flex flex-col items-center justify-center text-center px-5 py-6">
+        {/* Mobile / Tablet Clean 16:10 Studio Preview Card (no awkward square cropping) */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.75 }}
+          className="lg:hidden mb-7 relative"
+        >
+          <div className="w-[216px] sm:w-[250px] aspect-[16/10] -rotate-[2.5deg] rounded-xl overflow-hidden bg-white border-[4px] border-white shadow-[0_18px_38px_-10px_rgba(20,17,16,0.22)] ring-1 ring-[#141110]/8">
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={activeMobileCard.src}
+                src={getAssetPath(activeMobileCard.src)}
+                alt={activeMobileCard.label}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.45 }}
+                className={`w-full h-full ${
+                  activeMobileCard.src.includes("ainance_mockup")
+                    ? "object-contain p-2 bg-white"
+                    : "object-cover object-center"
+                }`}
+              />
+            </AnimatePresence>
+          </div>
+          <span className="absolute -bottom-2.5 -right-2 bg-[#141110] text-[#faf3e4] text-[9px] font-mono font-bold tracking-widest uppercase px-2 py-0.5 rounded-full shadow-sm">
+            {activeMobileCard.label}
+          </span>
+        </motion.div>
+
+        {/* Refined Designer Identity Eyebrow Pill */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.85 }}
+          className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/75 backdrop-blur-sm border border-[#141110]/10 shadow-2xs mb-5"
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-[#ef4a23]" />
+          <span className="text-[11px] sm:text-xs font-mono font-semibold tracking-[0.2em] uppercase text-[#141110]/80">
+            UI/UX Designer · T.E
+          </span>
+        </motion.div>
+
+        {/* Poster-Grade Condensed + Italic Serif Headline */}
+        <motion.h1
+          initial={{ opacity: 0, y: 26 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.95, ease: [0.22, 1, 0.36, 1] }}
+          className="uppercase tracking-[-0.025em] leading-[0.84] text-[#141110] mb-6"
+        >
+          <span
+            className="block font-editorial text-[3.35rem] sm:text-7xl md:text-8xl lg:text-[8.2rem]"
+            style={{ fontVariationSettings: '"wght" 800, "wdth" 68' }}
+          >
+            DESIGN THAT
+          </span>
+          <span className="block text-[3.35rem] sm:text-7xl md:text-8xl lg:text-[8.2rem]">
+            <span
+              className="font-editorial mr-3 sm:mr-5"
+              style={{ fontVariationSettings: '"wght" 800, "wdth" 68' }}
+            >
+              GETS
+            </span>
+            <span className="font-editorial-serif italic font-light text-[#ef4a23] tracking-[-0.03em]">
+              felt
+            </span>
+          </span>
+        </motion.h1>
+
+        {/* Balanced, Widow-Free Japanese Copy */}
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 1.1 }}
+          className="text-[13.5px] sm:text-base md:text-lg text-[#141110]/80 font-body max-w-md leading-[1.85] mb-9"
+        >
+          使いやすさと分かりやすさを大切に、
+          <br />
+          人の行動に馴染む設計を心がけています。
+        </motion.p>
+
+        {/* Primary Kolibrie-style CTA with Hand-Drawn Underline + Sliding Arrow */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 1.25 }}
+          className="flex items-center justify-center"
+        >
+          <a
+            href="#about"
+            className="group inline-flex items-center gap-3 text-[#141110] hover:text-[#ef4a23] transition-colors"
+          >
+            <DrawUnderline always variantIndex={0}>
+              <span className="font-editorial-serif text-xl sm:text-2xl font-medium tracking-tight leading-none">
+                Explore portfolio
+              </span>
+            </DrawUnderline>
+            <span className="w-7 h-7 rounded-md bg-[#ef4a23] text-[#faf3e4] inline-flex items-center justify-center overflow-hidden relative shrink-0 shadow-md shadow-[#ef4a23]/25">
+              <span className="inline-flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.175,0.885,0.32,1.275)] group-hover:translate-y-7">
+                <svg
+                  viewBox="0 0 14 13"
+                  fill="currentColor"
+                  className="w-3.5 h-3.5 -translate-y-7 absolute left-1/2 -translate-x-1/2"
+                >
+                  <path d="M12.94 5.7 9.95 8 6.9 10.37l.84 1.86V0h-2.55v12.23l.85-1.86L3 8 0 5.7V9.05l6.47 4.95 6.47-4.95z" />
+                </svg>
+                <svg viewBox="0 0 14 13" fill="currentColor" className="w-3.5 h-3.5">
+                  <path d="M12.94 5.7 9.95 8 6.9 10.37l.84 1.86V0h-2.55v12.23l.85-1.86L3 8 0 5.7V9.05l6.47 4.95 6.47-4.95z" />
+                </svg>
+              </span>
+            </span>
+          </a>
+        </motion.div>
+      </div>
+
+      {/* Bottom Editorial Specialty Marquee Strip (grounds the first view) */}
+      <div className="relative z-10 w-full border-t border-[#141110]/10 bg-[#faf3e4]/65 backdrop-blur-xs py-3 overflow-hidden shrink-0">
+        <div className="flex whitespace-nowrap">
+          {[0, 1].map((copy) => (
+            <div
+              key={copy}
+              className="flex items-center shrink-0 animate-cursor-marquee"
+              style={{ animationDuration: "24s" }}
+              aria-hidden={copy === 1}
+            >
+              {SPECIALTIES.map((item) => (
+                <span
+                  key={`${copy}-${item}`}
+                  className="inline-flex items-center gap-5 mx-5 text-[11px] sm:text-xs font-editorial tracking-[0.18em] text-[#141110]/65 uppercase"
+                >
+                  <span>{item}</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#ef4a23]/70" />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 };

@@ -49,11 +49,11 @@ export const AnimatedBackground = () => {
 
             {/* Sphere 1 - Large, Top Right */}
             <motion.div
-                className="absolute w-[40vw] h-[40vw] max-w-[600px] max-h-[600px] rounded-full opacity-30 mix-blend-plus-lighter"
+                className="absolute w-[40vw] h-[40vw] max-w-[600px] max-h-[600px] rounded-full opacity-20 mix-blend-multiply"
                 style={{
                     top: "-10%",
                     right: "-5%",
-                    background: "radial-gradient(circle at 30% 30%, hsl(var(--primary) / 0.8), transparent 70%)",
+                    background: "radial-gradient(circle at 30% 30%, hsl(var(--primary) / 0.55), transparent 70%)",
                 }}
                 animate={isMobile ? {} : {
                     y: [0, -40, 20, 0],
@@ -69,11 +69,11 @@ export const AnimatedBackground = () => {
 
             {/* Sphere 2 - Medium, Bottom Left */}
             <motion.div
-                className="absolute w-[30vw] h-[30vw] max-w-[450px] max-h-[450px] rounded-full opacity-20 mix-blend-plus-lighter"
+                className="absolute w-[30vw] h-[30vw] max-w-[450px] max-h-[450px] rounded-full opacity-15 mix-blend-multiply"
                 style={{
                     bottom: "-5%",
                     left: "-10%",
-                    background: "radial-gradient(circle at 30% 30%, hsl(var(--primary) / 0.6), transparent 70%)",
+                    background: "radial-gradient(circle at 30% 30%, hsl(var(--primary) / 0.45), transparent 70%)",
                 }}
                 animate={isMobile ? {} : {
                     y: [0, 50, -20, 0],
@@ -92,7 +92,7 @@ export const AnimatedBackground = () => {
             {bubbles.map((bubble) => (
                 <motion.div
                     key={bubble.id}
-                    className="absolute rounded-full mix-blend-plus-lighter"
+                    className="absolute rounded-full mix-blend-multiply"
                     style={{
                         top: `${bubble.top}%`,
                         left: `${bubble.left}%`,
@@ -100,8 +100,8 @@ export const AnimatedBackground = () => {
                         height: `${bubble.size}vw`,
                         maxWidth: `${bubble.size * 12}px`,
                         maxHeight: `${bubble.size * 12}px`,
-                        background: `radial-gradient(circle at 30% 30%, hsl(var(--primary) / ${bubble.intensity}), transparent 70%)`,
-                        opacity: bubble.opacity,
+                        background: `radial-gradient(circle at 30% 30%, hsl(var(--primary) / ${bubble.intensity * 0.6}), transparent 70%)`,
+                        opacity: bubble.opacity * 0.7,
                     }}
                     animate={isMobile ? {} : {
                         y: [0, bubble.yMove1, bubble.yMove2, 0],

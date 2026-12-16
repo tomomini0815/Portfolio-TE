@@ -30,7 +30,7 @@ export interface Experience {
   createdAt: string;
 }
 
-const STORAGE_KEY = 'portfolio_projects_v23';
+const STORAGE_KEY = 'portfolio_projects_v28';
 const EXP_STORAGE_KEY = 'portfolio_experiences_v28';
 const LEGACY_IMPROVEMENT_LEADS: Record<string, string> = {
   'exp-1': '端末別のタスク完了率や操作時間を計測し',
@@ -42,24 +42,50 @@ const LEGACY_IMPROVEMENT_LEADS: Record<string, string> = {
 
 const defaultProjects: Project[] = [
   {
-    id: 'stock-scout-hub',
-    title: '株Navi',
-    titleKatakana: 'カブナビ',
-    description: '日本株の市況、スクリーニング、銘柄チャート、ランキング、決算・IPO、ニュースを横断して確認できる株式投資の総合情報サイトです。',
-    category: 'Finance / Stock Market',
-    tags: ['React', 'TypeScript', 'Vite', 'Stock Data', 'Dashboard'],
-    images: ['/thumbnails/stock-scout-hub_scroll.png'],
-    thumbnail: '/thumbnails/stock-scout-hub_top.jpg',
-    link: 'https://stock-scout-hub-nhis.vercel.app/',
-    highlights: [
-      '主要指数・市況ダッシュボード',
-      'トレンド・需給シグナル表示',
-      'おすすめ銘柄の比較カード',
-      '銘柄チャート・ランキング確認',
-      '決算・IPO情報の整理',
-      '株式ニュースの集約',
+    id: 'earth-scope',
+    title: 'EarthScope',
+    titleKatakana: 'アーススコープ',
+    description: '全世界198ヵ国の地理・歴史・文化・人口・経済データを、3D地球儀・クイズ・統計比較で直感的に楽しく学べるインタラクティブ知育アプリです。',
+    category: 'EdTech / 3D WebGL',
+    tags: ['React', 'TypeScript', 'Three.js', 'WebGL', 'Data Visualization'],
+    images: [
+      '/thumbnails/earth-scope/01-globe.jpg',
+      '/thumbnails/earth-scope/04-puzzle.jpg',
+      '/thumbnails/earth-scope/02-quiz.jpg',
+      '/thumbnails/earth-scope/03-compare.jpg',
     ],
-    createdAt: '2026-07-02T00:00:00.000Z',
+    thumbnail: '/thumbnails/earth-scope/01-globe.jpg',
+    link: 'https://tomomini0815.github.io/Earth-Scope/',
+    highlights: [
+      '3D地球儀＆平面地図のシームレス切替',
+      '全世界198ヵ国の多軸データ（地理・歴史・経済）',
+      '大陸フィルタ＆学習済み国の色分け可視化',
+      '学年別・テーマ別の世界地理・歴史クイズ',
+      '最大10ヵ国の統計比較ダッシュボード',
+      'スマホ片手操作対応のボトムナビゲーション',
+    ],
+    createdAt: '2026-03-01T00:00:00.000Z',
+  },
+  {
+    id: 'lifebridge',
+    title: 'LifeBridge',
+    titleKatakana: 'ライフブリッジ',
+    description: '結婚、出産、転職、引越し…人生の大きな変化に必要な手続きをAIが最適な順序でナビゲート。給付金を逃さず、スムーズに新生活をスタート。',
+    category: 'Life Support / AI',
+    tags: ['React', 'TypeScript', 'Supabase', 'Gemini AI', 'Three.js'],
+    images: ['/thumbnails/lifebridge_full_dashboard.png?v=2'],
+    thumbnail: '/thumbnails/lifebridge_mockup.jpg',
+    link: 'https://lifebridgeapp.jp/login',
+    demoVideo: '/videos/lifebridge-demo.webp',
+    highlights: [
+      'ライフイベント手続きロードマップ',
+      '給付金シミュレーション',
+      '手続きリマインダー通知',
+      'AIコンシェルジュ（24/365チャット）',
+      '11カテゴリ対応（結婚・出産・転職等）',
+      '行政手続きの最適順序提案',
+    ],
+    createdAt: '2025-08-01T00:00:00.000Z',
   },
   {
     id: 'ainance',
@@ -69,6 +95,7 @@ const defaultProjects: Project[] = [
     category: 'SaaS / Fintech',
     tags: ['React', 'TypeScript', 'Supabase', 'Gemini AI', 'Vite'],
     images: ['/thumbnails/ainance_full_scroll.png'],
+    thumbnail: '/thumbnails/ainance_mockup.png',
     link: 'https://ainance.jp',
     demoVideo: '/videos/ainance-demo.webp',
     highlights: [
@@ -81,6 +108,31 @@ const defaultProjects: Project[] = [
     ],
     createdAt: '2025-06-01T00:00:00.000Z',
   },
+  {
+    id: 'stock-scout-hub',
+    title: '株Navi',
+    titleKatakana: 'カブナビ',
+    description: '日本株の市況、スクリーニング、銘柄チャート、ランキング、決算・IPO、ニュースを横断して確認できる株式投資の総合情報サイトです。',
+    category: 'Finance / Stock Market',
+    tags: ['React', 'TypeScript', 'Vite', 'Stock Data', 'Dashboard'],
+    images: [
+      '/thumbnails/stock-scout-hub/01-market.jpg',
+      '/thumbnails/stock-scout-hub/02-screening.jpg',
+      '/thumbnails/stock-scout-hub/03-chart.jpg',
+    ],
+    thumbnail: '/thumbnails/stock-scout-hub/01-market.jpg',
+    link: 'https://stock-scout-hub-nhis.vercel.app/',
+    highlights: [
+      '主要指数・市況ダッシュボード',
+      'トレンド・需給シグナル表示',
+      'おすすめ銘柄の比較カード',
+      '銘柄チャート・ランキング確認',
+      '決算・IPO情報の整理',
+      '株式ニュースの集約',
+    ],
+    createdAt: '2026-07-02T00:00:00.000Z',
+  },
+  /* 一旦非表示
   {
     id: 'journify',
     title: 'Journify',
@@ -101,46 +153,7 @@ const defaultProjects: Project[] = [
     ],
     createdAt: '2025-04-01T00:00:00.000Z',
   },
-  {
-    id: 'lifebridge',
-    title: 'LifeBridge',
-    titleKatakana: 'ライフブリッジ',
-    description: '結婚、出産、転職、引越し…人生の大きな変化に必要な手続きをAIが最適な順序でナビゲート。給付金を逃さず、スムーズに新生活をスタート。',
-    category: 'Life Support / AI',
-    tags: ['React', 'TypeScript', 'Supabase', 'Gemini AI', 'Three.js'],
-    images: ['/thumbnails/lifebridge_full_dashboard.png?v=2'],
-    link: 'https://lifebridgeapp.jp/login',
-    demoVideo: '/videos/lifebridge-demo.webp',
-    highlights: [
-      'ライフイベント手続きロードマップ',
-      '給付金シミュレーション',
-      '手続きリマインダー通知',
-      'AIコンシェルジュ（24/365チャット）',
-      '11カテゴリ対応（結婚・出産・転職等）',
-      '行政手続きの最適順序提案',
-    ],
-    createdAt: '2025-08-01T00:00:00.000Z',
-  },
-  {
-    id: 'melodymuse',
-    title: 'Melody Muse',
-    titleKatakana: 'メロディミューズ',
-    description: 'AIが歌詞とスタイルプロンプトを生成する音楽クリエイター向けツール。バズり予測スコアで市場性を分析し、Suno/Udoへの最適なプロンプトを出力。',
-    category: 'Creative / Music AI',
-    tags: ['React', 'TypeScript', 'Turso', 'Gemini AI', 'Web Audio API', 'Suno'],
-    images: ['/thumbnails/melodymuse.png?v=4', '/thumbnails/melodymuse_2.png?v=4', '/thumbnails/melodymuse_3.png?v=4', '/thumbnails/melodymuse_4.png?v=4'],
-    link: 'https://melody-muse-neon.vercel.app/',
-    demoVideo: '/videos/melodymuse-demo.webp',
-    highlights: [
-      '24+ジャンル対応プロンプト生成',
-      'バズり予測スコア算出',
-      'アーティストスタイルプリセット',
-      'Audio Analysis Studio搭載',
-      'Suno/Udio/Mureka連携',
-      'テンポ・ムード・テーマカスタマイズ',
-    ],
-    createdAt: '2025-10-01T00:00:00.000Z',
-  },
+  */
 ];
 
 export function getProjects(): Project[] {
@@ -388,6 +401,7 @@ export function getExperiences(): Experience[] {
     return {
       ...experience,
       description,
+      images: defaults.images,
       challenges: experience.challenges ?? defaults.challenges,
       process: experience.process ?? defaults.process,
       improvements: !experience.improvements || hasGeneratedLegacyCopy
