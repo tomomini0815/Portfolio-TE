@@ -118,7 +118,7 @@ const HeroSection = () => {
       ref={sectionRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[#faf3e4]"
+      className="relative min-h-[100svh] lg:min-h-screen flex flex-col justify-between overflow-hidden bg-[#faf3e4]"
     >
       {/* Full-bleed Looping Video Background (swaying olive branch & terracotta wall) */}
       <div className="absolute inset-0 z-0 pointer-events-none">
@@ -180,18 +180,18 @@ const HeroSection = () => {
       </motion.div>
 
       {/* Top Spacer for Fixed Navbar */}
-      <div className="h-20 shrink-0" />
+      <div className="h-14 sm:h-16 lg:h-20 shrink-0" />
 
       {/* Centered Editorial Content */}
-      <div className="relative z-10 container flex-1 flex flex-col items-center justify-center text-center px-5 py-6">
+      <div className="relative z-10 container flex-1 flex flex-col items-center justify-center text-center px-5 pt-1 pb-3 sm:py-5 lg:py-6">
         {/* Mobile / Tablet Clean 16:10 Studio Preview Card (no awkward square cropping) */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.75 }}
-          className="lg:hidden mb-7 relative"
+          className="lg:hidden mb-4 sm:mb-6 relative"
         >
-          <div className="w-[216px] sm:w-[250px] aspect-[16/10] -rotate-[2.5deg] rounded-xl overflow-hidden bg-white border-[4px] border-white shadow-[0_18px_38px_-10px_rgba(20,17,16,0.22)] ring-1 ring-[#141110]/8">
+          <div className="w-[248px] sm:w-[290px] aspect-[16/10] -rotate-[2.5deg] rounded-xl overflow-hidden bg-white border-[4px] border-white shadow-[0_18px_38px_-10px_rgba(20,17,16,0.22)] ring-1 ring-[#141110]/8">
             <AnimatePresence mode="wait">
               <motion.img
                 key={activeMobileCard.src}
@@ -209,7 +209,7 @@ const HeroSection = () => {
               />
             </AnimatePresence>
           </div>
-          <span className="absolute -bottom-2.5 -right-2 bg-[#141110] text-[#faf3e4] text-[9px] font-mono font-bold tracking-widest uppercase px-2 py-0.5 rounded-full shadow-sm">
+          <span className="absolute -bottom-2.5 -right-2 bg-[#141110] text-[#faf3e4] text-[10px] font-mono font-bold tracking-widest uppercase px-2.5 py-0.5 rounded-full shadow-sm">
             {activeMobileCard.label}
           </span>
         </motion.div>
@@ -219,10 +219,10 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.85 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/75 backdrop-blur-sm border border-[#141110]/10 shadow-2xs mb-5"
+          className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/75 backdrop-blur-sm border border-[#141110]/10 shadow-2xs mb-3.5 sm:mb-5"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[#ef4a23]" />
-          <span className="text-[11px] sm:text-xs font-mono font-semibold tracking-[0.2em] uppercase text-[#141110]/80">
+          <span className="text-xs font-mono font-semibold tracking-[0.2em] uppercase text-[#141110]/80">
             UI/UX Designer · T.E
           </span>
         </motion.div>
@@ -232,15 +232,15 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.95, ease: [0.22, 1, 0.36, 1] }}
-          className="uppercase tracking-[-0.025em] leading-[0.84] text-[#141110] mb-6"
+          className="uppercase tracking-[-0.025em] leading-[0.84] text-[#141110] mb-4 sm:mb-6"
         >
           <span
-            className="block font-editorial text-[3.35rem] sm:text-7xl md:text-8xl lg:text-[8.2rem]"
+            className="block font-editorial text-[3.1rem] sm:text-7xl md:text-8xl lg:text-[8.2rem]"
             style={{ fontVariationSettings: '"wght" 800, "wdth" 68' }}
           >
             DESIGN THAT
           </span>
-          <span className="block text-[3.35rem] sm:text-7xl md:text-8xl lg:text-[8.2rem]">
+          <span className="block text-[3.1rem] sm:text-7xl md:text-8xl lg:text-[8.2rem]">
             <span
               className="font-editorial mr-3 sm:mr-5"
               style={{ fontVariationSettings: '"wght" 800, "wdth" 68' }}
@@ -258,7 +258,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 1.1 }}
-          className="text-[13.5px] sm:text-base md:text-lg text-[#141110]/80 font-body max-w-md leading-[1.85] mb-9"
+          className="text-[16px] sm:text-[18px] md:text-[20px] text-[#141110]/85 font-body max-w-lg leading-[1.8] mb-5 sm:mb-8 lg:mb-9"
         >
           使いやすさと分かりやすさを大切に、
           <br />
@@ -300,7 +300,7 @@ const HeroSection = () => {
       </div>
 
       {/* Bottom Editorial Specialty Marquee Strip (grounds the first view) */}
-      <div className="relative z-10 w-full border-t border-[#141110]/10 bg-[#faf3e4]/65 backdrop-blur-xs py-3 overflow-hidden shrink-0">
+      <div className="relative z-10 w-full border-t border-[#141110]/10 bg-[#faf3e4]/65 backdrop-blur-xs py-2.5 sm:py-3 overflow-hidden shrink-0">
         <div className="flex whitespace-nowrap">
           {[0, 1].map((copy) => (
             <div
@@ -312,7 +312,7 @@ const HeroSection = () => {
               {SPECIALTIES.map((item) => (
                 <span
                   key={`${copy}-${item}`}
-                  className="inline-flex items-center gap-5 mx-5 text-[11px] sm:text-xs font-editorial tracking-[0.18em] text-[#141110]/65 uppercase"
+                  className="inline-flex items-center gap-5 mx-5 text-xs font-editorial tracking-[0.18em] text-[#141110]/65 uppercase"
                 >
                   <span>{item}</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-[#ef4a23]/70" />

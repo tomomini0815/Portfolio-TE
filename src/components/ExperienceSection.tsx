@@ -194,7 +194,7 @@ const ExperienceSection = ({ experiences }: ExperienceSectionProps) => {
                         <div className="flex-grow min-w-0 flex flex-col pt-2 justify-between">
                           <div className="space-y-4">
                             <div className="flex items-center gap-3">
-                              <span className="text-[10px] px-3 py-1 rounded-full bg-primary/10 text-primary font-display font-bold tracking-widest uppercase border border-primary/20 leading-relaxed text-center">
+                              <span className="text-xs md:text-[11px] px-3 py-1 rounded-full bg-primary/10 text-primary font-display font-bold tracking-widest uppercase border border-primary/20 leading-relaxed text-center">
                                 {exp.period}
                               </span>
                             </div>
@@ -213,16 +213,16 @@ const ExperienceSection = ({ experiences }: ExperienceSectionProps) => {
                               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 p-4 md:p-5 rounded-xl bg-secondary/70 border border-slate-200/80">
                                 {exp.overview && (
                                   <div className="space-y-1.5">
-                                    <h4 className="text-[10px] font-display font-bold uppercase tracking-[0.2em] text-amber-700/80">制作ポイント</h4>
-                                    <p className="text-xs md:text-sm text-muted-foreground leading-relaxed font-body">
+                                    <h4 className="text-xs md:text-[11px] font-display font-bold uppercase tracking-[0.18em] text-amber-700/85">制作ポイント</h4>
+                                    <p className="text-[14px] md:text-sm text-muted-foreground leading-relaxed font-body">
                                       {exp.overview}
                                     </p>
                                   </div>
                                 )}
                                 {exp.team && (
                                   <div className="space-y-1.5">
-                                    <h4 className="text-[10px] font-display font-bold uppercase tracking-[0.2em] text-amber-700/80">制作体制</h4>
-                                    <p className="text-xs md:text-sm text-muted-foreground leading-relaxed font-body">
+                                    <h4 className="text-xs md:text-[11px] font-display font-bold uppercase tracking-[0.18em] text-amber-700/85">制作体制</h4>
+                                    <p className="text-[14px] md:text-sm text-muted-foreground leading-relaxed font-body">
                                       {exp.team}
                                     </p>
                                   </div>
@@ -230,7 +230,7 @@ const ExperienceSection = ({ experiences }: ExperienceSectionProps) => {
                               </div>
                             )}
 
-                            <p className="text-sm md:text-base text-muted-foreground font-body leading-relaxed whitespace-pre-wrap">
+                            <p className="text-[14.5px] md:text-base text-muted-foreground font-body leading-relaxed whitespace-pre-wrap">
                               {exp.description}
                             </p>
                           </div>
@@ -241,7 +241,7 @@ const ExperienceSection = ({ experiences }: ExperienceSectionProps) => {
                               {exp.tags.map((tag) => (
                                 <span
                                   key={tag}
-                                  className="text-[9px] font-display font-bold px-2.5 py-1 rounded-lg bg-secondary text-secondary-foreground border border-slate-200/80 tracking-wider hover:bg-primary/10 hover:text-primary hover:border-primary/20 transition-colors"
+                                  className="text-[11.5px] md:text-[10.5px] font-display font-bold px-2.5 py-1 rounded-lg bg-secondary text-secondary-foreground border border-slate-200/80 tracking-wider hover:bg-primary/10 hover:text-primary hover:border-primary/20 transition-colors"
                                 >
                                   {tag}
                                 </span>
@@ -260,7 +260,7 @@ const ExperienceSection = ({ experiences }: ExperienceSectionProps) => {
                             aria-expanded={expandedId === exp.id}
                             className="w-full flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-secondary/50 px-4 py-3 text-left transition-colors hover:border-primary/40 hover:bg-primary/5"
                           >
-                            <span className="text-xs md:text-sm font-display font-bold tracking-wide text-foreground">
+                            <span className="text-[13.5px] md:text-sm font-display font-bold tracking-wide text-foreground">
                               課題・制作プロセス・改善のポイント
                             </span>
                             <motion.span
@@ -285,13 +285,13 @@ const ExperienceSection = ({ experiences }: ExperienceSectionProps) => {
                                   <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
                                     {exp.challenges && exp.challenges.length > 0 && (
                                       <div className="rounded-xl bg-amber-50/70 border border-amber-200/70 p-4">
-                                        <h4 className="text-[10px] font-display font-bold uppercase tracking-[0.2em] text-amber-700 mb-3">
+                                        <h4 className="text-xs md:text-[11px] font-display font-bold uppercase tracking-[0.18em] text-amber-700 mb-3">
                                           プロジェクトの課題
                                         </h4>
                                         <ul className="grid grid-cols-1 gap-3">
                                           {exp.challenges.map((challenge, index) => (
-                                            <li key={challenge} className="flex gap-3 rounded-lg bg-white/90 border border-amber-100 p-3 text-xs md:text-sm text-muted-foreground leading-relaxed shadow-sm">
-                                              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[10px] font-bold text-primary">
+                                            <li key={challenge} className="flex gap-3 rounded-lg bg-white/90 border border-amber-100 p-3 text-[14px] md:text-sm text-muted-foreground leading-relaxed shadow-sm">
+                                              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[11px] font-bold text-primary">
                                                 {index + 1}
                                               </span>
                                               <span>{challenge}</span>
@@ -303,13 +303,13 @@ const ExperienceSection = ({ experiences }: ExperienceSectionProps) => {
 
                                     {exp.process && exp.process.length > 0 && (
                                       <div className="rounded-xl bg-secondary/50 border border-slate-200/80 p-4">
-                                        <h4 className="text-[10px] font-display font-bold uppercase tracking-[0.2em] text-amber-700 mb-3">
+                                        <h4 className="text-xs md:text-[11px] font-display font-bold uppercase tracking-[0.18em] text-amber-700 mb-3">
                                           制作プロセス
                                         </h4>
                                         <ol className="space-y-3">
                                           {exp.process.map((step, index) => (
-                                            <li key={step} className="flex gap-3 text-xs md:text-sm text-muted-foreground leading-relaxed">
-                                              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[10px] font-bold text-primary">
+                                            <li key={step} className="flex gap-3 text-[14px] md:text-sm text-muted-foreground leading-relaxed">
+                                              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[11px] font-bold text-primary">
                                                 {index + 1}
                                               </span>
                                               <span>{step}</span>
@@ -321,12 +321,12 @@ const ExperienceSection = ({ experiences }: ExperienceSectionProps) => {
 
                                     {exp.improvements && exp.improvements.length > 0 && (
                                       <div className="rounded-xl bg-secondary/50 border border-slate-200/80 p-4">
-                                        <h4 className="text-[10px] font-display font-bold uppercase tracking-[0.2em] text-amber-700 mb-3">
+                                        <h4 className="text-xs md:text-[11px] font-display font-bold uppercase tracking-[0.18em] text-amber-700 mb-3">
                                           改善・工夫したポイント
                                         </h4>
                                         <ul className="space-y-3">
                                           {exp.improvements.map((improvement) => (
-                                            <li key={improvement} className="flex gap-3 text-xs md:text-sm text-muted-foreground leading-relaxed">
+                                            <li key={improvement} className="flex gap-3 text-[14px] md:text-sm text-muted-foreground leading-relaxed">
                                               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                                               <span>{improvement}</span>
                                             </li>

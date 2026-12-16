@@ -245,7 +245,7 @@ const AboutSection = () => {
                             <span className="text-amber-600/65 font-display font-semibold text-xs">0{itemIdx + 1}</span>
                             <span className="text-foreground font-bold text-[15px]">{item.split(': ')[0]}</span>
                           </div>
-                          <span className="text-[13.5px] text-muted-foreground leading-[1.65] font-body block pl-3.5 ml-1 border-l-2 border-amber-500/25">
+                          <span className="text-[14.5px] md:text-[13.5px] text-muted-foreground leading-[1.65] font-body block pl-3.5 ml-1 border-l-2 border-amber-500/25">
                             {item.split(': ')[1]}
                           </span>
                         </>
@@ -285,12 +285,12 @@ const AboutSection = () => {
                   }}
                   className="surface-elevated rounded-xl p-5 card-shadow border border-slate-200/80 flex flex-col"
                 >
-                  <h3 className="font-display font-bold text-[10px] text-amber-600 mb-4 uppercase tracking-[0.2em]">
+                  <h3 className="font-display font-bold text-[11.5px] md:text-[10px] text-amber-600 mb-3.5 md:mb-4 uppercase tracking-[0.18em]">
                     {skill.label}
                   </h3>
                   <ul className="space-y-2">
                     {skill.items.map((item, itemIdx) => (
-                      <li key={itemIdx} className="text-sm text-muted-foreground font-body flex items-start gap-2.5">
+                      <li key={itemIdx} className="text-[14.5px] md:text-sm text-muted-foreground font-body flex items-start gap-2.5">
                         <span className="w-1 h-1 rounded-full bg-amber-600/50 mt-2 shrink-0" />
                         {item}
                       </li>

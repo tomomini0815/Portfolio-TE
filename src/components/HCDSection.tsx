@@ -361,7 +361,7 @@ const SketchIterationLoop = () => (
     <div className="lg:-mt-4 inline-flex items-center gap-2 bg-amber-50/90 border border-dashed border-amber-400/70 rounded-full px-4 py-1.5 shadow-xs">
       <span className="font-caveat text-base font-bold text-amber-700 leading-none">Iteration ↺</span>
       <span className="text-amber-500/60">·</span>
-      <span className="font-handwriting text-xs md:text-[13px] font-semibold text-amber-900/85 tracking-wide">
+      <span className="font-handwriting text-[13px] md:text-[13px] font-semibold text-amber-900/85 tracking-wide">
         検証で得た気づきを、次の改善サイクルへ循環させる
       </span>
     </div>
@@ -426,36 +426,36 @@ const ProcessCard = ({
         </div>
 
         <div className="relative z-10 flex flex-col flex-1">
-          <h3 className="text-lg md:text-xl font-display font-semibold mb-1 flex items-baseline gap-2">
+          <h3 className="text-[19px] md:text-xl font-display font-semibold mb-1 flex items-baseline gap-2">
             {process.title}
           </h3>
-          <p className="text-primary tracking-widest text-[10px] md:text-xs font-display uppercase mb-3 opacity-80">
+          <p className="text-primary tracking-widest text-xs font-display uppercase mb-3 opacity-80">
             {process.subtitle}
           </p>
-          <p className="text-muted-foreground text-xs md:text-sm leading-relaxed font-body">
+          <p className="text-muted-foreground text-[14.5px] md:text-sm leading-relaxed font-body">
             {process.description}
           </p>
 
           {/* Hand-drawn Real-World Case Note (実務との紐づけメモ) */}
           <div
-            className={`mt-4 rounded-xl bg-amber-50/75 border border-dashed border-amber-400/70 p-3 relative transition-transform duration-300 group-hover:rotate-0 ${process.caseNote.tilt}`}
+            className={`mt-4 rounded-xl bg-amber-50/75 border border-dashed border-amber-400/70 p-3.5 md:p-3 relative transition-transform duration-300 group-hover:rotate-0 ${process.caseNote.tilt}`}
           >
             {/* Subtle tape accent at top center */}
             <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-10 h-2.5 bg-amber-200/65 rounded-[2px] border border-amber-300/40 pointer-events-none" />
-            <div className="flex items-center justify-between gap-2 mb-1 pt-0.5">
-              <span className="font-caveat text-sm font-bold text-amber-700 tracking-wide leading-none">
+            <div className="flex items-center justify-between gap-2 mb-1.5 md:mb-1 pt-0.5">
+              <span className="font-caveat text-base md:text-sm font-bold text-amber-700 tracking-wide leading-none">
                 Case Note
               </span>
               <a
                 href="#experience"
                 onClick={(e) => e.stopPropagation()}
-                className="text-[10px] font-bold text-amber-800 bg-white/85 hover:bg-amber-100 border border-amber-300/60 px-2 py-0.5 rounded-full transition-colors truncate max-w-[140px]"
+                className="text-xs md:text-[10.5px] font-bold text-amber-800 bg-white/85 hover:bg-amber-100 border border-amber-300/60 px-2.5 md:px-2 py-0.5 rounded-full transition-colors truncate max-w-[175px] md:max-w-[140px]"
                 title="経歴セクションで実務詳細を見る"
               >
                 {process.caseNote.project} ↗
               </a>
             </div>
-            <p className="font-handwriting text-[12px] text-amber-950/90 leading-relaxed font-semibold">
+            <p className="font-handwriting text-[13.5px] md:text-[12px] text-amber-950/90 leading-relaxed font-semibold">
               {process.caseNote.memo}
             </p>
           </div>
@@ -465,7 +465,7 @@ const ProcessCard = ({
               e.stopPropagation();
               onToggle();
             }}
-            className="mt-auto pt-4 self-start text-xs font-medium text-foreground hover:text-primary transition-colors flex items-center gap-1.5 focus:outline-none"
+            className="mt-auto pt-4 self-start text-sm md:text-xs font-medium text-foreground hover:text-primary transition-colors flex items-center gap-1.5 focus:outline-none"
           >
             {isExpanded ? "閉じる" : "手法・成果物を見る"}
             <motion.div animate={{ rotate: isExpanded ? 180 : 0 }} transition={{ duration: 0.3 }}>
@@ -485,7 +485,7 @@ const ProcessCard = ({
             transition={{ duration: 0.4, ease: "easeInOut" }}
             className="accordion-content overflow-hidden bg-background/50 border-t border-border/50"
           >
-            <div className="p-5 md:p-6 text-sm text-foreground space-y-4">
+            <div className="p-5 md:p-6 text-[14.5px] md:text-sm text-foreground space-y-4">
               <div>
                 <h4 className="font-semibold text-primary mb-1.5 flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary" />

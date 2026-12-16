@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
 
 const STROKE_PATHS = [
   "M5 20.9999C26.7762 16.2245 49.5532 11.5572 71.7979 14.6666C84.9553 16.5057 97.0392 21.8432 109.987 24.3888C116.413 25.6523 123.012 25.5143 129.042 22.6388C135.981 19.3303 142.586 15.1422 150.092 13.3333C156.799 11.7168 161.702 14.6225 167.887 16.8333C181.562 21.7212 194.975 22.6234 209.252 21.3888C224.678 20.0548 239.912 17.991 255.42 18.3055C272.027 18.6422 288.409 18.867 305 17.9999",
@@ -100,11 +100,15 @@ export const KnotUnderline = ({
   className?: string;
   colorClass?: string;
 }) => {
+  const ref = useRef<HTMLSpanElement>(null);
+  // Observe the HTML span wrapper (reliable on iOS/Android mobile where SVG path IntersectionObserver can fail)
+  const isInView = useInView(ref, { once: true, amount: 0.2 });
+
   const stringPath =
     "M -10 118 C 62 118, 152 106, 224 88 C 244 83, 248 66, 234 62 C 219 58, 211 74, 223 86 C 242 101, 288 94, 348 62";
 
   return (
-    <span className={`relative inline-block pr-[0.68em] ${className}`}>
+    <span ref={ref} className={`relative inline-block pr-[0.68em] ${className}`}>
       {children}
       <span
         className={`pointer-events-none absolute inset-0 w-full h-full ${colorClass}`}
@@ -126,8 +130,7 @@ export const KnotUnderline = ({
             strokeLinejoin="round"
             transform="translate(0 3)"
             initial={{ pathLength: 0, opacity: 0 }}
-            whileInView={{ pathLength: 1, opacity: 1 }}
-            viewport={{ once: true, margin: "-60px" }}
+            animate={isInView ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
             transition={{ duration: 1.2, delay: 0.2, ease: [0.32, 0, 0.18, 1] }}
           />
           {/* Main diagonal string -> "。" loop -> long sweeping tail */}
@@ -138,8 +141,7 @@ export const KnotUnderline = ({
             strokeLinecap="round"
             strokeLinejoin="round"
             initial={{ pathLength: 0, opacity: 0 }}
-            whileInView={{ pathLength: 1, opacity: 1 }}
-            viewport={{ once: true, margin: "-60px" }}
+            animate={isInView ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
             transition={{ duration: 1.2, delay: 0.2, ease: [0.32, 0, 0.18, 1] }}
           />
         </svg>

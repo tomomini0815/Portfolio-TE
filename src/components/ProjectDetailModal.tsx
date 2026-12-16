@@ -151,7 +151,7 @@ const AinanceShowcase = ({
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Top Bar: Screen Index + Auto-play toggle + Device View Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/80">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 pr-12 md:pr-0 border-b border-slate-200/80">
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-blue-600/10 text-blue-700 font-mono text-[11px] font-bold">
             0{activeIdx + 1} / 0{total}
@@ -485,7 +485,7 @@ const LifeBridgeShowcase = ({
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Top Bar: Index + Auto toggle + Full Zoom */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-emerald-900/10">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 pr-12 md:pr-0 border-b border-emerald-900/10">
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-emerald-800/10 text-emerald-900 font-mono text-[11px] font-bold">
             0{activeIdx + 1} / 0{total}
@@ -669,7 +669,7 @@ const StockScoutShowcase = ({
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Top Bar: Index + Auto toggle + Full Zoom */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-900/10">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 pr-12 md:pr-0 border-b border-slate-900/10">
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-[#13233a]/10 text-[#13233a] font-mono text-[11px] font-bold">
             0{activeIdx + 1} / 0{total}
@@ -859,7 +859,7 @@ const EarthScopeShowcase = ({
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Top Bar: Index + Auto toggle + Full Zoom */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sky-900/10">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 pr-12 md:pr-0 border-b border-sky-900/10">
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-sky-700/10 text-sky-900 font-mono text-[11px] font-bold">
             0{activeIdx + 1} / 0{total}
