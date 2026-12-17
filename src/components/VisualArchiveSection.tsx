@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { motion, useInView, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { getAssetPath } from "@/lib/utils";
+import { useIsMobile } from "@/hooks/useIsMobile";
 
 interface ArchiveItem {
   id: string;
@@ -47,7 +48,7 @@ const ARCHIVE_ITEMS: ArchiveItem[] = [
     tag: "MARKET UI",
     side: "left",
     offsetClass: "left-[18vw]",
-    topPercent: "26%",
+    topPercent: "29%",
     widthClass: "w-[220px] xl:w-[265px]",
     rotate: 3,
     speed: 0.65,
@@ -59,7 +60,7 @@ const ARCHIVE_ITEMS: ArchiveItem[] = [
     tag: "RESPONSIVE UI",
     side: "right",
     offsetClass: "right-[19vw]",
-    topPercent: "24%",
+    topPercent: "27%",
     widthClass: "w-[215px] xl:w-[260px]",
     rotate: -5,
     speed: 1.2,
@@ -71,7 +72,7 @@ const ARCHIVE_ITEMS: ArchiveItem[] = [
     tag: "LIFE SUPPORT",
     side: "left",
     offsetClass: "left-[3vw]",
-    topPercent: "50%",
+    topPercent: "54%",
     widthClass: "w-[225px] xl:w-[275px]",
     rotate: 5,
     speed: 1.25,
@@ -83,7 +84,7 @@ const ARCHIVE_ITEMS: ArchiveItem[] = [
     tag: "FIELD MOBILE",
     side: "right",
     offsetClass: "right-[2.5vw]",
-    topPercent: "48%",
+    topPercent: "52%",
     widthClass: "w-[210px] xl:w-[255px]",
     rotate: -3,
     speed: 0.85,
@@ -94,8 +95,8 @@ const ARCHIVE_ITEMS: ArchiveItem[] = [
     label: "EarthScope 3D",
     tag: "3D WEBGL",
     side: "left",
-    offsetClass: "left-[18vw]",
-    topPercent: "74%",
+    offsetClass: "left-[4vw] xl:left-[6vw]",
+    topPercent: "82%",
     widthClass: "w-[220px] xl:w-[265px]",
     rotate: -4,
     speed: 0.9,
@@ -106,8 +107,8 @@ const ARCHIVE_ITEMS: ArchiveItem[] = [
     label: "EarthScope 世界地図パズル",
     tag: "WORLD PUZZLE",
     side: "right",
-    offsetClass: "right-[18vw]",
-    topPercent: "72%",
+    offsetClass: "right-[4vw] xl:right-[6vw]",
+    topPercent: "80%",
     widthClass: "w-[220px] xl:w-[265px]",
     rotate: 4,
     speed: 1.15,
@@ -121,7 +122,7 @@ const ParallaxCard = ({
   item: ArchiveItem;
   scrollYProgress: MotionValue<number>;
 }) => {
-  const distance = 260 * item.speed;
+  const distance = 190 * item.speed;
   const y = useTransform(scrollYProgress, [0, 1], [distance, -distance]);
 
   return (
@@ -200,6 +201,7 @@ const StringHeart = ({ isVisible }: { isVisible: boolean }) => {
 
 const VisualArchiveSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
+  const isMobile = useIsMobile();
   const desktopThankYouRef = useRef<HTMLDivElement>(null);
   const mobileThankYouRef = useRef<HTMLDivElement>(null);
   const isDesktopThankYouInView = useInView(desktopThankYouRef, {
@@ -248,10 +250,10 @@ const VisualArchiveSection = () => {
       id="visual-archive"
       ref={sectionRef}
       data-page-theme="dark"
-      className="relative lg:h-[240vh] py-24 lg:py-0 overflow-x-clip"
+      className="relative lg:h-[168vh] pt-20 pb-12 sm:pb-14 lg:py-0 overflow-x-clip"
     >
       {/* ── DESKTOP (lg+): Sticky Centered Editorial Heading + Floating Parallax UI Layer ── */}
-      <div className="hidden lg:flex sticky top-0 h-screen items-center justify-center z-10 pointer-events-none">
+      <div className="hidden lg:flex sticky top-0 h-[72vh] min-h-[480px] pt-12 items-center justify-center z-10 pointer-events-none">
         <div className="relative text-center max-w-xl px-6">
           {/* Kolibrie-style Oval Studio Stamp */}
           <motion.div
@@ -324,12 +326,14 @@ const VisualArchiveSection = () => {
         </div>
       </div>
 
-      {/* Desktop Floating Parallax Layer (z-20 above sticky title) */}
-      <div className="hidden lg:block absolute inset-0 z-20 pointer-events-none overflow-hidden">
-        {ARCHIVE_ITEMS.map((item) => (
-          <ParallaxCard key={item.id} item={item} scrollYProgress={scrollYProgress} />
-        ))}
-      </div>
+      {/* Desktop Floating Parallax Layer (z-20 above sticky title; unmounted on mobile to avoid offscreen scroll transforms) */}
+      {!isMobile && (
+        <div className="hidden lg:block absolute inset-0 z-20 pointer-events-none overflow-hidden">
+          {ARCHIVE_ITEMS.map((item) => (
+            <ParallaxCard key={item.id} item={item} scrollYProgress={scrollYProgress} />
+          ))}
+        </div>
+      )}
 
       {/* ── MOBILE / TABLET (< lg): Clean Dark Showcase Grid ── */}
       <div className="lg:hidden container px-4">

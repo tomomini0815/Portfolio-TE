@@ -1,6 +1,7 @@
-import { motion, AnimatePresence, useMotionValue, useSpring } from "framer-motion";
+import { motion, AnimatePresence, useMotionValue, useSpring, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { getAssetPath } from "@/lib/utils";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import { DrawUnderline } from "./animations/DrawUnderline";
 
 const HERO_VIDEO_URL =
@@ -28,6 +29,9 @@ const SPECIALTIES = [
 
 const HeroSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const isMobile = useIsMobile();
+  const isInView = useInView(sectionRef, { amount: 0.05 });
   const [reducedMotion, setReducedMotion] = useState(false);
   const [cardVisible, setCardVisible] = useState(false);
   const [cardIdx, setCardIdx] = useState(0);
@@ -53,14 +57,32 @@ const HeroSection = () => {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  // Gentle auto-cycle for the mobile/tablet studio preview card
+  // Pause background video when Hero is scrolled out of view or tab is hidden
   useEffect(() => {
-    if (reducedMotion) return;
+    const video = videoRef.current;
+    if (!video || reducedMotion) return;
+
+    const syncPlayback = () => {
+      if (isInView && !document.hidden) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    };
+
+    syncPlayback();
+    document.addEventListener("visibilitychange", syncPlayback);
+    return () => document.removeEventListener("visibilitychange", syncPlayback);
+  }, [isInView, reducedMotion]);
+
+  // Gentle auto-cycle for the mobile/tablet studio preview card (only while Hero is visible)
+  useEffect(() => {
+    if (reducedMotion || !isInView) return;
     const timer = window.setInterval(() => {
       setMobileCardIdx((prev) => (prev + 1) % 2);
     }, 3600);
     return () => window.clearInterval(timer);
-  }, [reducedMotion]);
+  }, [reducedMotion, isInView]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (window.innerWidth < 992) return;
@@ -130,13 +152,14 @@ const HeroSection = () => {
           />
         ) : (
           <video
+            ref={videoRef}
             src={HERO_VIDEO_URL}
             poster={HERO_POSTER_URL}
             autoPlay
             muted
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
             aria-hidden="true"
             className="w-full h-full object-cover object-[8%_50%] md:object-center"
           />
@@ -152,32 +175,34 @@ const HeroSection = () => {
       </div>
 
       {/* Desktop Trailing Cursor Portfolio Card (exact 16:10 uncropped preview behind headline) */}
-      <motion.div
-        style={{
-          x: cardX,
-          y: cardY,
-          rotate: cardRot,
-          translate: "-50% -50%",
-        }}
-        animate={{
-          opacity: cardVisible ? 1 : 0,
-          scale: cardVisible ? 1 : 0.9,
-        }}
-        transition={{ duration: 0.25, ease: "easeOut" }}
-        className="hidden lg:block absolute left-1/2 top-1/2 z-[1] w-[264px] rounded-xl overflow-hidden shadow-[0_24px_50px_-12px_rgba(20,17,16,0.28)] border-[5px] border-[#faf3e4] bg-white pointer-events-none"
-      >
-        <div className="aspect-[16/10] w-full bg-white overflow-hidden">
-          <img
-            src={getAssetPath(activeDesktopCard.src)}
-            alt={activeDesktopCard.label}
-            className={`w-full h-full ${
-              activeDesktopCard.src.includes("ainance_mockup")
-                ? "object-contain p-1.5"
-                : "object-cover object-center"
-            }`}
-          />
-        </div>
-      </motion.div>
+      {!isMobile && (
+        <motion.div
+          style={{
+            x: cardX,
+            y: cardY,
+            rotate: cardRot,
+            translate: "-50% -50%",
+          }}
+          animate={{
+            opacity: cardVisible ? 1 : 0,
+            scale: cardVisible ? 1 : 0.9,
+          }}
+          transition={{ duration: 0.25, ease: "easeOut" }}
+          className="hidden lg:block absolute left-1/2 top-1/2 z-[1] w-[264px] rounded-xl overflow-hidden shadow-[0_24px_50px_-12px_rgba(20,17,16,0.28)] border-[5px] border-[#faf3e4] bg-white pointer-events-none"
+        >
+          <div className="aspect-[16/10] w-full bg-white overflow-hidden">
+            <img
+              src={getAssetPath(activeDesktopCard.src)}
+              alt={activeDesktopCard.label}
+              className={`w-full h-full ${
+                activeDesktopCard.src.includes("ainance_mockup")
+                  ? "object-contain p-1.5"
+                  : "object-cover object-center"
+              }`}
+            />
+          </div>
+        </motion.div>
+      )}
 
       {/* Top Spacer for Fixed Navbar */}
       <div className="h-14 sm:h-16 lg:h-20 shrink-0" />
@@ -306,7 +331,10 @@ const HeroSection = () => {
             <div
               key={copy}
               className="flex items-center shrink-0 animate-cursor-marquee"
-              style={{ animationDuration: "24s" }}
+              style={{
+                animationDuration: "24s",
+                animationPlayState: isInView && !reducedMotion ? "running" : "paused",
+              }}
               aria-hidden={copy === 1}
             >
               {SPECIALTIES.map((item) => (

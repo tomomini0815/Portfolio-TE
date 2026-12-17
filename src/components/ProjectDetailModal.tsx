@@ -793,7 +793,7 @@ const EARTH_SCOPE_SLIDES = [
     id: "globe",
     label: "3D地球儀トップ",
     caption: "回転・ズーム可能な3D地球儀から全世界198ヵ国の地理・歴史・文化・受験ポイントを直感的に探索",
-    image: "/thumbnails/earth-scope/01-globe.jpg",
+    image: "/thumbnails/earth_scope_mockup.png",
   },
   {
     id: "puzzle",

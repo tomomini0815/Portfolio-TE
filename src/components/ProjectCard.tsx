@@ -82,7 +82,7 @@ const ProjectCard = ({ project, index, onImageClick, onOpenDetail }: ProjectCard
     >
       {/* Image area with parallax */}
       <div
-        className={`${imageAreaClass} ${project.id === 'ainance' ? 'bg-white' : 'bg-secondary'} relative overflow-hidden`}
+        className={`${imageAreaClass} ${project.id === 'ainance' || project.id === 'earth-scope' ? 'bg-white' : 'bg-secondary'} relative overflow-hidden`}
         data-cursor-text="VIEW"
         data-cursor-marquee-text="VIEW CASE →"
       >
@@ -91,9 +91,9 @@ const ProjectCard = ({ project, index, onImageClick, onOpenDetail }: ProjectCard
             src={getAssetPath(previewImage)}
             alt={project.title}
             className={`w-full h-full render-crisp ${
-              project.id === 'ainance'
+              project.id === 'ainance' || project.id === 'earth-scope'
                 ? 'object-contain object-center p-2'
-                : project.id === 'lifebridge' || project.id === 'stock-scout-hub' || project.id === 'earth-scope'
+                : project.id === 'lifebridge' || project.id === 'stock-scout-hub'
                   ? 'object-cover object-center'
                   : 'object-cover object-top'
             }`}

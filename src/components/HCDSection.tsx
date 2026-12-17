@@ -1,8 +1,8 @@
-import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useRef } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import { ChevronDown, ArrowRight } from "lucide-react";
 
-const VisualResearch = () => (
+const VisualResearch = ({ active }: { active: boolean }) => (
   <div className="relative w-full h-full flex items-center justify-center bg-gradient-to-br from-orange-500/5 to-amber-500/5 group-hover:from-orange-500/10 group-hover:to-amber-500/10 transition-colors duration-500">
     <motion.div
       className="w-32 h-24 bg-background/90 border border-orange-500/20 rounded-xl shadow-[0_4px_20px_-4px_rgba(249,115,22,0.1)] p-3 flex flex-col justify-end relative overflow-hidden"
@@ -17,24 +17,24 @@ const VisualResearch = () => (
           className="text-orange-500"
           strokeWidth="3"
           strokeOpacity="0.5"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 2, ease: "easeInOut", repeat: Infinity, repeatType: "reverse" }}
+          initial={{ pathLength: 1 }}
+          animate={active ? { pathLength: [0, 1] } : { pathLength: 1 }}
+          transition={active ? { duration: 2, ease: "easeInOut", repeat: Infinity, repeatType: "reverse" } : { duration: 0.2 }}
         />
         <motion.path
           d="M 100,30 L 100,100 L 0,100 Z"
           fill="currentColor"
           className="text-yellow-500"
           opacity="0.1"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.1 }}
-          transition={{ duration: 2, ease: "easeInOut", repeat: Infinity, repeatType: "reverse" }}
+          initial={{ opacity: 0.1 }}
+          animate={active ? { opacity: [0, 0.1] } : { opacity: 0.1 }}
+          transition={active ? { duration: 2, ease: "easeInOut", repeat: Infinity, repeatType: "reverse" } : { duration: 0.2 }}
         />
       </svg>
       {/* User interview bubbles */}
       <motion.div 
-        animate={{ y: [0, -4, 0] }}
-        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        animate={active ? { y: [0, -4, 0] } : { y: 0 }}
+        transition={active ? { duration: 3, repeat: Infinity, ease: "easeInOut" } : { duration: 0.2 }}
         className="absolute top-3 left-3 w-10 h-6 bg-background border border-yellow-500/30 rounded-lg rounded-bl-sm shadow-sm flex items-center justify-center z-10"
       >
         <div className="flex gap-1">
@@ -44,8 +44,8 @@ const VisualResearch = () => (
         </div>
       </motion.div>
       <motion.div 
-        animate={{ y: [0, -3, 0] }}
-        transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+        animate={active ? { y: [0, -3, 0] } : { y: 0 }}
+        transition={active ? { duration: 2.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 } : { duration: 0.2 }}
         className="absolute top-8 right-2 w-8 h-5 bg-background border border-amber-500/30 rounded-lg rounded-br-sm shadow-sm flex items-center justify-center z-10"
       >
         <div className="w-4 h-1 bg-amber-500/50 rounded-full" />
@@ -54,7 +54,7 @@ const VisualResearch = () => (
   </div>
 );
 
-const VisualDefine = () => (
+const VisualDefine = ({ active }: { active: boolean }) => (
   <div className="relative w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-500/5 to-orange-500/5 group-hover:from-amber-500/10 group-hover:to-orange-500/10 transition-colors duration-500">
     {/* Flowchart/Tree structure */}
     <div className="relative flex flex-col items-center gap-4 mt-2">
@@ -84,8 +84,8 @@ const VisualDefine = () => (
           {/* Animated scanline */}
           <motion.div 
             className="absolute top-0 left-0 right-0 h-0.5 bg-amber-500/30"
-            animate={{ y: [0, 64, 0] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+            animate={active ? { y: [0, 64, 0] } : { y: 20 }}
+            transition={active ? { duration: 3, repeat: Infinity, ease: "linear" } : { duration: 0.2 }}
           />
         </motion.div>
         
@@ -102,7 +102,7 @@ const VisualDefine = () => (
   </div>
 );
 
-const VisualPrototype = () => (
+const VisualPrototype = ({ active }: { active: boolean }) => (
   <div className="relative w-full h-full flex items-center justify-center bg-gradient-to-br from-orange-500/5 to-yellow-500/5 group-hover:from-orange-500/10 group-hover:to-yellow-500/10 transition-colors duration-500 overflow-hidden">
     <motion.div
       className="w-36 h-24 bg-background/90 border border-orange-500/20 rounded-xl shadow-[0_4px_20px_-4px_rgba(249,115,22,0.15)] p-3 flex flex-col gap-2 relative"
@@ -127,13 +127,13 @@ const VisualPrototype = () => (
         </div>
         <motion.div 
           className="w-8 h-4 rounded-full p-0.5 flex items-center shadow-inner"
-          animate={{ backgroundColor: ["rgba(249, 115, 22, 0.1)", "rgba(249, 115, 22, 0.8)", "rgba(249, 115, 22, 0.1)"] }}
-          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+          animate={active ? { backgroundColor: ["rgba(249, 115, 22, 0.1)", "rgba(249, 115, 22, 0.8)", "rgba(249, 115, 22, 0.1)"] } : { backgroundColor: "rgba(249, 115, 22, 0.65)" }}
+          transition={active ? { duration: 3, repeat: Infinity, ease: "easeInOut" } : { duration: 0.2 }}
         >
           <motion.div 
             className="w-3 h-3 bg-white rounded-full shadow-sm"
-            animate={{ x: [0, 16, 0] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", times: [0, 0.4, 1] }}
+            animate={active ? { x: [0, 16, 0] } : { x: 14 }}
+            transition={active ? { duration: 3, repeat: Infinity, ease: "easeInOut", times: [0, 0.4, 1] } : { duration: 0.2 }}
           />
         </motion.div>
       </div>
@@ -141,11 +141,11 @@ const VisualPrototype = () => (
       {/* Animated Cursor */}
       <motion.div
         className="absolute w-5 h-5 z-20"
-        animate={{ 
+        animate={active ? { 
           x: [20, 95, 20], 
           y: [30, 25, 30],
-        }}
-        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", times: [0, 0.4, 1] }}
+        } : { x: 85, y: 26 }}
+        transition={active ? { duration: 3, repeat: Infinity, ease: "easeInOut", times: [0, 0.4, 1] } : { duration: 0.2 }}
       >
          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full text-foreground drop-shadow-md">
            <path d="M4 4L9 20L12 14L18 17L20 13L14 10L19 5L4 4Z" fill="currentColor" stroke="rgba(255,255,255,0.8)" strokeWidth="1" />
@@ -153,8 +153,8 @@ const VisualPrototype = () => (
          {/* Click Ripple Effect */}
          <motion.div 
             className="absolute top-0 left-0 w-2 h-2 rounded-full border border-orange-500/50"
-            animate={{ scale: [0, 3, 0], opacity: [0, 1, 0] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", times: [0, 0.4, 1] }}
+            animate={active ? { scale: [0, 3, 0], opacity: [0, 1, 0] } : { scale: 0, opacity: 0 }}
+            transition={active ? { duration: 3, repeat: Infinity, ease: "easeInOut", times: [0, 0.4, 1] } : { duration: 0.2 }}
             style={{ x: -2, y: -2 }}
          />
       </motion.div>
@@ -162,13 +162,13 @@ const VisualPrototype = () => (
   </div>
 );
 
-const VisualTest = () => (
+const VisualTest = ({ active }: { active: boolean }) => (
   <div className="relative w-full h-full flex items-center justify-center bg-gradient-to-br from-yellow-500/5 to-orange-500/5 group-hover:from-yellow-500/10 group-hover:to-orange-500/10 transition-colors duration-500 gap-4">
     {/* Option A */}
     <motion.div
       className="w-16 h-24 bg-background/60 border border-muted-foreground/20 rounded-xl flex flex-col items-center pt-3 p-2 relative shadow-sm"
-      animate={{ opacity: [1, 0.5, 1] }}
-      transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", times: [0, 0.5, 1] }}
+      animate={active ? { opacity: [1, 0.5, 1] } : { opacity: 0.7 }}
+      transition={active ? { duration: 4, repeat: Infinity, ease: "easeInOut", times: [0, 0.5, 1] } : { duration: 0.2 }}
     >
       <div className="w-8 h-8 rounded-full bg-muted-foreground/10 mb-2.5" />
       <div className="w-full h-1.5 bg-muted-foreground/10 rounded-full mb-1.5" />
@@ -183,8 +183,8 @@ const VisualTest = () => (
     {/* Option B (Winning) */}
     <motion.div
       className="w-16 h-24 bg-background/95 border border-orange-500/40 rounded-xl flex flex-col items-center pt-3 p-2 relative shadow-[0_0_20px_-5px_rgba(249,115,22,0.3)]"
-      animate={{ scale: [1, 1.05, 1] }}
-      transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", times: [0, 0.5, 1], delay: 0.1 }}
+      animate={active ? { scale: [1, 1.05, 1] } : { scale: 1.03 }}
+      transition={active ? { duration: 4, repeat: Infinity, ease: "easeInOut", times: [0, 0.5, 1], delay: 0.1 } : { duration: 0.2 }}
     >
       <div className="w-8 h-8 rounded-full bg-orange-500/10 mb-2.5 relative">
         <div className="absolute inset-1 bg-orange-500/20 rounded-full" />
@@ -198,8 +198,8 @@ const VisualTest = () => (
       {/* Success Badge */}
       <motion.div 
         className="absolute -top-3 -right-4 bg-gradient-to-tr from-orange-400 to-amber-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full shadow-md z-10 border border-white/20"
-        animate={{ y: [0, -4, 0], scale: [1, 1.1, 1] }}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+        animate={active ? { y: [0, -4, 0], scale: [1, 1.1, 1] } : { y: 0, scale: 1 }}
+        transition={active ? { duration: 2, repeat: Infinity, ease: "easeInOut" } : { duration: 0.2 }}
       >
         +84%
       </motion.div>
@@ -387,12 +387,14 @@ const ProcessCard = ({
   process, 
   index, 
   isExpanded, 
-  onToggle 
+  onToggle,
+  isSectionInView,
 }: { 
   process: typeof processes[0], 
   index: number,
   isExpanded: boolean,
-  onToggle: () => void
+  onToggle: () => void,
+  isSectionInView: boolean,
 }) => {
   return (
     <motion.div
@@ -408,7 +410,7 @@ const ProcessCard = ({
         }
         onToggle();
       }}
-      className={`group relative overflow-hidden backdrop-blur-sm border rounded-2xl transition-all duration-500 flex flex-col cursor-pointer ${
+      className={`group relative overflow-hidden md:backdrop-blur-sm border rounded-2xl transition-all duration-500 flex flex-col cursor-pointer ${
         isExpanded
           ? "bg-white border-primary/40 shadow-[0_12px_32px_-4px_rgba(217,119,6,0.14)] h-auto"
           : "bg-white/95 border-slate-200/80 hover:bg-white hover:border-primary/35 card-shadow hover:shadow-lg md:min-h-[475px] lg:min-h-[530px]"
@@ -422,7 +424,7 @@ const ProcessCard = ({
       <div className="p-5 md:p-6 pb-4 flex-1 flex flex-col relative z-20">
         {/* Graphical Illustration Area */}
         <div className="relative w-full h-32 md:h-36 mb-5 rounded-xl bg-secondary/50 border border-slate-200/70 overflow-hidden z-10 transition-transform duration-500 shrink-0">
-          <process.Visual />
+          <process.Visual active={isSectionInView} />
         </div>
 
         <div className="relative z-10 flex flex-col flex-1">
@@ -532,6 +534,7 @@ const ProcessCard = ({
 const HCDSection = () => {
   const [expandedIds, setExpandedIds] = useState<string[]>([]);
   const sectionRef = useRef<HTMLDivElement>(null);
+  const isSectionInView = useInView(sectionRef, { amount: 0.05 });
 
   const handleToggle = (id: string) => {
     setExpandedIds(prev =>
@@ -543,8 +546,13 @@ const HCDSection = () => {
 
   return (
     <section ref={sectionRef} id="hcd-philosophy" className="py-24 md:py-32 relative overflow-hidden bg-background">
-      {/* Background decoration */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] max-w-[800px] max-h-[800px] rounded-full bg-primary/5 blur-3xl opacity-50 pointer-events-none" />
+      {/* Background decoration (radial-gradient avoids expensive GPU blur-3xl) */}
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] max-w-[800px] max-h-[800px] rounded-full opacity-50 pointer-events-none"
+        style={{
+          background: "radial-gradient(circle, hsl(var(--primary) / 0.08) 0%, transparent 70%)",
+        }}
+      />
 
       <div className="container relative z-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 md:mb-20">
@@ -621,14 +629,15 @@ const HCDSection = () => {
                   index={index} 
                   isExpanded={expandedIds.includes(process.id)}
                   onToggle={() => handleToggle(process.id)}
+                  isSectionInView={isSectionInView}
                 />
                 
                 {/* Hand-drawn Arrow Flow Indicator pointing to the next step */}
                 {index < processes.length - 1 && (
                   <div className="hidden lg:flex absolute top-[150px] -right-6 z-20 w-8 h-8 items-center justify-center pointer-events-none">
                     <motion.div
-                      animate={{ x: [0, 4, 0] }}
-                      transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+                      animate={isSectionInView ? { x: [0, 4, 0] } : { x: 0 }}
+                      transition={isSectionInView ? { duration: 2.2, repeat: Infinity, ease: "easeInOut" } : { duration: 0.2 }}
                     >
                       <SketchCurvedArrowRight />
                     </motion.div>
@@ -638,8 +647,8 @@ const HCDSection = () => {
                 {index < processes.length - 1 && (
                   <div className="flex md:hidden justify-center my-3 relative z-20 text-amber-600/50 pointer-events-none">
                     <motion.div
-                      animate={{ y: [0, 5, 0] }}
-                      transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                      animate={isSectionInView ? { y: [0, 5, 0] } : { y: 0 }}
+                      transition={isSectionInView ? { duration: 2, repeat: Infinity, ease: "easeInOut" } : { duration: 0.2 }}
                     >
                       <ChevronDown size={20} />
                     </motion.div>

@@ -1,9 +1,16 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import { Magnetic } from "./animations/MagneticButton";
 import { DrawUnderline, KnotUnderline } from "./animations/DrawUnderline";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import { getAssetPath } from "@/lib/utils";
 
 const AboutSection = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const isMobile = useIsMobile();
+  const isInView = useInView(sectionRef, { amount: 0.05 });
+  const animateSpheres = !isMobile && isInView;
+  const blendClass = isMobile ? "" : "mix-blend-multiply";
   const skills = [
     { label: 'Design Tools', items: ['Figma/Figma Make', 'Adobe XD', 'Photoshop', 'Illustrator'] },
     { label: 'Web & App Design', items: ['Web App UI/UX', 'Mobile App UI/UX', 'Prototyping', 'Design System'] },
@@ -12,15 +19,16 @@ const AboutSection = () => {
     { 
       label: 'Mindset / 大切にしていること', 
       items: [
-        '本質的な課題解決: 要望の背景にある「本当のニーズ」から設計を開始します。',
-        '一貫した体験設計: ブランドやシステムのトーンを揃え、どこを触っても違和感のない体験を作ります。',
-        '柔軟な思考と対応: 変化やフィードバックをポジティブに捉え、より良い着地点を模索します。'
+        '本質的な課題解決: 要望の背景にある現場課題や「本当のニーズ」を深掘りし、構造から解決します。',
+        '一貫した体験設計: ブランドとシステムのルールを揃え、どの画面でも迷わず違和感のないUXを作ります。',
+        '直感的なUI具現化: 情報の優先度を明確にし、マニュアルなしでも直感的に操作できる画面を目指します。',
+        '柔軟な思考と検証: 変化やフィードバックを柔軟に受け止め、プロトタイプ検証で最適解へ導きます。'
       ] 
     },
   ];
 
   return (
-    <section id="about" className="py-24 pb-20 relative overflow-hidden bg-gradient-to-b from-background via-background to-secondary/35">
+    <section ref={sectionRef} id="about" className="py-24 pb-20 relative overflow-hidden bg-gradient-to-b from-background via-background to-secondary/35">
       {/* Background decoration */}
       <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-border to-transparent" />
 
@@ -29,91 +37,91 @@ const AboutSection = () => {
         <div className="absolute inset-0 pointer-events-none z-0 overflow-visible" aria-hidden="true">
           {/* 1. Large Top-Right Primary Sphere */}
           <motion.div
-            className="absolute -top-12 -right-12 w-[260px] h-[260px] md:w-[400px] md:h-[400px] rounded-full opacity-[0.22] mix-blend-multiply"
+            className={`absolute -top-12 -right-12 w-[260px] h-[260px] md:w-[400px] md:h-[400px] rounded-full opacity-[0.22] ${blendClass}`}
             style={{
               background: "radial-gradient(circle at 30% 28%, rgba(239, 74, 35, 0.75), rgba(245, 130, 32, 0.25) 48%, transparent 72%)",
             }}
-            animate={{ y: [0, -36, 20, 0], x: [0, 24, -14, 0], scale: [1, 1.08, 0.96, 1] }}
+            animate={animateSpheres ? { y: [0, -36, 20, 0], x: [0, 24, -14, 0], scale: [1, 1.08, 0.96, 1] } : undefined}
             transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
           />
 
           {/* 2. Medium Top-Right Accent Orb */}
           <motion.div
-            className="absolute top-[11%] right-[14%] w-[96px] h-[96px] md:w-[148px] md:h-[148px] rounded-full opacity-[0.24] mix-blend-multiply"
+            className={`absolute top-[11%] right-[14%] w-[96px] h-[96px] md:w-[148px] md:h-[148px] rounded-full opacity-[0.24] ${blendClass}`}
             style={{
               background: "radial-gradient(circle at 32% 28%, rgba(255, 212, 110, 0.9), rgba(239, 74, 35, 0.35) 55%, transparent 74%)",
             }}
-            animate={{ y: [0, 28, -18, 0], x: [0, -22, 18, 0], scale: [0.92, 1.12, 0.92] }}
+            animate={animateSpheres ? { y: [0, 28, -18, 0], x: [0, -22, 18, 0], scale: [0.92, 1.12, 0.92] } : undefined}
             transition={{ duration: 11, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
           />
 
           {/* 3. Small Floating Droplet (Upper Center-Right) */}
           <motion.div
-            className="absolute top-[6%] right-[32%] w-[44px] h-[44px] md:w-[60px] md:h-[60px] rounded-full opacity-[0.26] mix-blend-multiply"
+            className={`absolute top-[6%] right-[32%] w-[44px] h-[44px] md:w-[60px] md:h-[60px] rounded-full opacity-[0.26] ${blendClass}`}
             style={{
               background: "radial-gradient(circle at 32% 30%, rgba(239, 74, 35, 0.8), rgba(239, 74, 35, 0.15) 60%, transparent 75%)",
             }}
-            animate={{ y: [0, -20, 14, 0], x: [0, 14, -10, 0] }}
+            animate={animateSpheres ? { y: [0, -20, 14, 0], x: [0, 14, -10, 0] } : undefined}
             transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
           />
 
           {/* 4. Medium-Small Upper-Left Soft Sphere */}
           <motion.div
-            className="absolute top-[18%] -left-8 md:left-[-3%] w-[90px] h-[90px] md:w-[130px] md:h-[130px] rounded-full opacity-[0.16] mix-blend-multiply"
+            className={`absolute top-[18%] -left-8 md:left-[-3%] w-[90px] h-[90px] md:w-[130px] md:h-[130px] rounded-full opacity-[0.16] ${blendClass}`}
             style={{
               background: "radial-gradient(circle at 30% 30%, rgba(255, 196, 92, 0.8), rgba(239, 74, 35, 0.2) 55%, transparent 74%)",
             }}
-            animate={{ y: [0, 24, -16, 0], x: [0, 18, -12, 0] }}
+            animate={animateSpheres ? { y: [0, 24, -16, 0], x: [0, 18, -12, 0] } : undefined}
             transition={{ duration: 14, repeat: Infinity, ease: "easeInOut", delay: 2 }}
           />
 
           {/* 5. Medium Mid-Right Warm Sphere */}
           <motion.div
-            className="hidden md:block absolute top-[46%] right-[4%] w-[165px] h-[165px] rounded-full opacity-[0.18] mix-blend-multiply"
+            className={`hidden md:block absolute top-[46%] right-[4%] w-[165px] h-[165px] rounded-full opacity-[0.18] ${blendClass}`}
             style={{
               background: "radial-gradient(circle at 28% 28%, rgba(239, 74, 35, 0.65), rgba(255, 212, 110, 0.25) 54%, transparent 74%)",
             }}
-            animate={{ y: [0, -30, 18, 0], x: [0, -16, 20, 0], scale: [1, 1.06, 0.95, 1] }}
+            animate={animateSpheres ? { y: [0, -30, 18, 0], x: [0, -16, 20, 0], scale: [1, 1.06, 0.95, 1] } : undefined}
             transition={{ duration: 15, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
           />
 
           {/* 6. Small Mid-Left Pearl */}
           <motion.div
-            className="absolute top-[52%] left-[4%] w-[42px] h-[42px] md:w-[58px] md:h-[58px] rounded-full opacity-[0.24] mix-blend-multiply"
+            className={`absolute top-[52%] left-[4%] w-[42px] h-[42px] md:w-[58px] md:h-[58px] rounded-full opacity-[0.24] ${blendClass}`}
             style={{
               background: "radial-gradient(circle at 30% 30%, rgba(245, 130, 32, 0.85), rgba(239, 74, 35, 0.2) 58%, transparent 75%)",
             }}
-            animate={{ y: [0, 22, -14, 0], x: [0, 12, -12, 0] }}
+            animate={animateSpheres ? { y: [0, 22, -14, 0], x: [0, 12, -12, 0] } : undefined}
             transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
           />
 
           {/* 7. Large Bottom-Left Grounding Sphere */}
           <motion.div
-            className="absolute -bottom-16 -left-16 w-[240px] h-[240px] md:w-[360px] md:h-[360px] rounded-full opacity-[0.18] mix-blend-multiply"
+            className={`absolute -bottom-16 -left-16 w-[240px] h-[240px] md:w-[360px] md:h-[360px] rounded-full opacity-[0.18] ${blendClass}`}
             style={{
               background: "radial-gradient(circle at 32% 30%, rgba(255, 212, 110, 0.85), rgba(239, 74, 35, 0.28) 52%, transparent 74%)",
             }}
-            animate={{ y: [0, -28, 22, 0], x: [0, 26, -16, 0], scale: [1, 1.07, 0.95, 1] }}
+            animate={animateSpheres ? { y: [0, -28, 22, 0], x: [0, 26, -16, 0], scale: [1, 1.07, 0.95, 1] } : undefined}
             transition={{ duration: 18, repeat: Infinity, ease: "easeInOut", delay: 2.5 }}
           />
 
           {/* 8. Medium Bottom-Right Sphere */}
           <motion.div
-            className="hidden sm:block absolute bottom-[4%] right-[16%] w-[110px] h-[110px] md:w-[155px] md:h-[155px] rounded-full opacity-[0.18] mix-blend-multiply"
+            className={`hidden sm:block absolute bottom-[4%] right-[16%] w-[110px] h-[110px] md:w-[155px] md:h-[155px] rounded-full opacity-[0.18] ${blendClass}`}
             style={{
               background: "radial-gradient(circle at 30% 28%, rgba(239, 74, 35, 0.7), rgba(255, 196, 92, 0.22) 55%, transparent 74%)",
             }}
-            animate={{ y: [0, 24, -20, 0], x: [0, -20, 14, 0] }}
+            animate={animateSpheres ? { y: [0, 24, -20, 0], x: [0, -20, 14, 0] } : undefined}
             transition={{ duration: 13, repeat: Infinity, ease: "easeInOut", delay: 3 }}
           />
 
           {/* 9. Tiny Bottom-Center Accent Droplet */}
           <motion.div
-            className="absolute bottom-[14%] left-[44%] w-[34px] h-[34px] md:w-[46px] md:h-[46px] rounded-full opacity-[0.22] mix-blend-multiply"
+            className={`absolute bottom-[14%] left-[44%] w-[34px] h-[34px] md:w-[46px] md:h-[46px] rounded-full opacity-[0.22] ${blendClass}`}
             style={{
               background: "radial-gradient(circle at 32% 30%, rgba(239, 74, 35, 0.85), rgba(255, 212, 110, 0.25) 60%, transparent 76%)",
             }}
-            animate={{ y: [0, -16, 12, 0], x: [0, 10, -10, 0] }}
+            animate={animateSpheres ? { y: [0, -16, 12, 0], x: [0, 10, -10, 0] } : undefined}
             transition={{ duration: 8.5, repeat: Infinity, ease: "easeInOut", delay: 1.8 }}
           />
         </div>
@@ -227,10 +235,15 @@ const AboutSection = () => {
                 transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 className="surface-elevated rounded-2xl p-5 md:p-6 card-shadow border border-slate-200/80 relative z-10 group"
               >
-                <h3 className="font-display font-bold text-base md:text-lg text-amber-600 mb-4 flex items-center gap-3">
-                  {skill.label}
-                </h3>
-                <ul className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 relative z-10">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 mb-5">
+                  <h3 className="font-display font-bold text-base md:text-lg text-amber-600 flex items-center gap-3">
+                    {skill.label}
+                  </h3>
+                  <span className="text-xs font-body text-muted-foreground tracking-wider">
+                    4つの行動指針
+                  </span>
+                </div>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-7 relative z-10">
                   {skill.items.map((item, itemIdx) => (
                     <motion.li
                       key={itemIdx}
@@ -241,11 +254,11 @@ const AboutSection = () => {
                     >
                       {item.includes(': ') ? (
                         <>
-                          <div className="flex items-baseline gap-2 mb-1.5">
-                            <span className="text-amber-600/65 font-display font-semibold text-xs">0{itemIdx + 1}</span>
-                            <span className="text-foreground font-bold text-[15px]">{item.split(': ')[0]}</span>
+                          <div className="flex items-baseline gap-2 mb-2">
+                            <span className="text-amber-600/80 font-display font-bold text-xs tracking-wider">0{itemIdx + 1}</span>
+                            <span className="text-foreground font-bold text-base tracking-tight">{item.split(': ')[0]}</span>
                           </div>
-                          <span className="text-[14.5px] md:text-[13.5px] text-muted-foreground leading-[1.65] font-body block pl-3.5 ml-1 border-l-2 border-amber-500/25">
+                          <span className="text-[15px] text-muted-foreground leading-[1.75] font-body block pl-3.5 ml-1 border-l-2 border-amber-500/25">
                             {item.split(': ')[1]}
                           </span>
                         </>

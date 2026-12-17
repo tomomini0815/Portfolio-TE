@@ -30,7 +30,7 @@ export interface Experience {
   createdAt: string;
 }
 
-const STORAGE_KEY = 'portfolio_projects_v28';
+const STORAGE_KEY = 'portfolio_projects_v30';
 const EXP_STORAGE_KEY = 'portfolio_experiences_v28';
 const LEGACY_IMPROVEMENT_LEADS: Record<string, string> = {
   'exp-1': '端末別のタスク完了率や操作時間を計測し',
@@ -49,12 +49,12 @@ const defaultProjects: Project[] = [
     category: 'EdTech / 3D WebGL',
     tags: ['React', 'TypeScript', 'Three.js', 'WebGL', 'Data Visualization'],
     images: [
-      '/thumbnails/earth-scope/01-globe.jpg',
+      '/thumbnails/earth_scope_mockup.png',
       '/thumbnails/earth-scope/04-puzzle.jpg',
       '/thumbnails/earth-scope/02-quiz.jpg',
       '/thumbnails/earth-scope/03-compare.jpg',
     ],
-    thumbnail: '/thumbnails/earth-scope/01-globe.jpg',
+    thumbnail: '/thumbnails/earth_scope_mockup.png',
     link: 'https://tomomini0815.github.io/Earth-Scope/',
     highlights: [
       '3D地球儀＆平面地図のシームレス切替',

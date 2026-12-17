@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform, useMotionValue, useSpring, AnimatePresence } from "framer-motion";
+import { motion, useScroll, useTransform, useMotionValue, useSpring, AnimatePresence, useInView } from "framer-motion";
 import { useState, useRef, useEffect } from "react";
 import type { Experience } from "@/lib/storage";
 import ImageLightbox from "./ImageLightbox";
@@ -18,6 +18,7 @@ const ExperienceSection = ({ experiences }: ExperienceSectionProps) => {
   
   const sectionRef = useRef<HTMLElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
+  const isSectionInView = useInView(sectionRef, { amount: 0.02 });
 
   // Background opacity scroll progress (usingframer-motion for this one is fine)
   const { scrollYProgress } = useScroll({
@@ -70,7 +71,12 @@ const ExperienceSection = ({ experiences }: ExperienceSectionProps) => {
           style={{ opacity: backgroundOpacity }}
           className="absolute inset-0 pointer-events-none"
         >
-          <div className="absolute top-1/4 -right-1/4 w-[600px] h-[600px] rounded-full bg-primary/5 blur-3xl" />
+          <div
+            className="absolute top-1/4 -right-1/4 w-[600px] h-[600px] rounded-full"
+            style={{
+              background: "radial-gradient(circle, hsl(var(--primary) / 0.08) 0%, transparent 70%)",
+            }}
+          />
         </motion.div>
 
         <div className="container relative">
@@ -134,17 +140,19 @@ const ExperienceSection = ({ experiences }: ExperienceSectionProps) => {
                     transition={{ duration: 0.5, delay: i * 0.15 }}
                     className="absolute left-[1.5px] md:left-[23px] top-4 md:top-3 w-3.5 h-3.5 md:w-5 md:h-5 rounded-full bg-primary ring-2 md:ring-4 ring-background"
                   >
-                    <motion.div
-                      animate={{ scale: [1, 1.3, 1], opacity: [1, 0, 0] }}
-                      transition={{ duration: 2, repeat: Infinity, delay: i * 0.3 }}
-                      className="absolute inset-0 rounded-full bg-primary"
-                    />
+                    {!isMobile && isSectionInView && (
+                      <motion.div
+                        animate={{ scale: [1, 1.3, 1], opacity: [1, 0, 0] }}
+                        transition={{ duration: 2, repeat: Infinity, delay: i * 0.3 }}
+                        className="absolute inset-0 rounded-full bg-primary"
+                      />
+                    )}
                   </motion.div>
 
                   <motion.div
                     whileHover={isMobile ? undefined : { y: -8 }}
                     transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                    className="surface-elevated rounded-2xl overflow-hidden card-shadow hover:shadow-xl transition-all duration-500 border border-slate-200/80 hover:border-primary/40 bg-white/95 backdrop-blur-md"
+                    className="surface-elevated rounded-2xl overflow-hidden card-shadow hover:shadow-xl transition-all duration-500 border border-slate-200/80 hover:border-primary/40 bg-white/95 md:backdrop-blur-md"
                   >
                     <div className="p-[12px] md:p-8">
                       <div className="flex flex-col lg:flex-row gap-3 md:gap-10">
@@ -159,6 +167,8 @@ const ExperienceSection = ({ experiences }: ExperienceSectionProps) => {
                               <img 
                                 src={getAssetPath(exp.images[0])} 
                                 alt={`${exp.company} Main`}
+                                loading="lazy"
+                                decoding="async"
                                 className="w-full h-full object-contain transition-transform duration-700 group-hover/main:scale-105"
                               />
                               <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover/main:opacity-100 transition-opacity flex items-center justify-center">
