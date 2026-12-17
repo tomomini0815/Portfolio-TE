@@ -59,9 +59,9 @@ const DemoAppSection = () => {
             </div>
             
             {/* Title */}
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-foreground drop-shadow-sm leading-[1.15] md:leading-tight mb-4">
-              実際に触れる<br/>
-              <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 bg-clip-text text-transparent">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-foreground drop-shadow-sm leading-[1.25] mb-5">
+              <span className="block">実際に触れる</span>
+              <span className="block mt-2 sm:mt-3 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 bg-clip-text text-transparent">
                 プロトタイプ体験
               </span>
             </h2>

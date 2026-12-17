@@ -9,12 +9,14 @@ import { getAssetPath } from "@/lib/utils";
  */
 export const useExcelDownload = () => {
   const [isExporting, setIsExporting] = useState(false);
+  const [isCompleted, setIsCompleted] = useState(false);
 
   const downloadExcel = async () => {
     if (isExporting) return;
     
-    // UIのフィードバックのために一瞬「生成中」の状態にする
+    // UIのフィードバックのために一瞬「ダウンロード中」の状態にする
     setIsExporting(true);
+    setIsCompleted(false);
 
     try {
       // タイムスタンプを生成 (YYYYMMDD_HHMMSS形式に近いもの)
@@ -36,16 +38,18 @@ export const useExcelDownload = () => {
       link.click();
       document.body.removeChild(link);
 
+      setTimeout(() => {
+        setIsExporting(false);
+        setIsCompleted(true);
+        setTimeout(() => setIsCompleted(false), 2000);
+      }, 450);
+
     } catch (err) {
       console.error("Excel download failed:", err);
       alert("Excelファイルのダウンロードに失敗しました。");
-    } finally {
-      // 状態を戻す
-      setTimeout(() => {
-        setIsExporting(false);
-      }, 500);
+      setIsExporting(false);
     }
   };
 
-  return { downloadExcel, isExporting };
+  return { downloadExcel, isExporting, isCompleted };
 };
